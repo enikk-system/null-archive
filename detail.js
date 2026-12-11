@@ -1,4 +1,4 @@
-/* NULL ARCHIVE / 02.014.6 — fictional system continuity and optional local voice */
+/* NULL ARCHIVE / 02.014.6 — fictional system continuity / no spoken audio */
 (() => {
   'use strict';
   const ui=window.NULL_INTERFACE;
@@ -18,36 +18,9 @@
   const field=label=>[...document.querySelectorAll('#documentMeta .metadata-row')].find(r=>r.querySelector('.metadata-label')?.textContent.trim()===label)?.querySelector('.metadata-value')?.textContent.trim()||'';
   const record=()=>field('문서 식별번호');
   const locked=()=>field('보존 상태')==='말소'||document.querySelector('#documentBody > h3')?.textContent==='기록 복구 실패';
-  let activated=false, utterance=null, player=null, speechTimer=null, speechGeneration=0;
-  // Add only authorized local recordings here, e.g. 'entry-2': 'voice/deny.mp3'.
-  // Empty mapping uses an installed local Korean TTS voice. No upload or remote TTS.
-  const voiceFiles=Object.freeze({});
-  const lines={
-    'entry-1':'비정상 접속 이력이 확인되었습니다.',
-    'entry-2':'세션 복구를 불허합니다.',
-    'entry-3':'접근 통제에 실패하였습니다.',
-    'Ø-001':'기록의 무결성을 검증할 수 없습니다.',
-    'Ø-002':'해당 문단에 대한 열람 인가를 회수합니다.',
-    'Ø-003':'현재 문서의 열람을 종료하십시오.',
-    'conflict-b':'현재 문서의 열람을 종료하지 마십시오.',
-    'Ø-000':'방주의 존속을 우선합니다. 추가 열람을 불허합니다.',
-    'reboot':'세션 종료 기록을 검증할 수 없습니다.'
-  };
-  function stopVoice(){++speechGeneration;clearTimeout(speechTimer);speechTimer=null;if(player){player.pause();player=null;}if(utterance){try{speechSynthesis.cancel();}catch(_){}utterance=null;}}
-  function allowed(){return activated && !ui?.isMuted() && !document.hidden && !paused();}
-  function localVoice(){return window.speechSynthesis?.getVoices().find(v=>v.localService===true && /^ko(?:[-_]|$)/i.test(v.lang));}
-  function speakOne(key,gen,after){
-    if(gen!==speechGeneration||!allowed()||!lines[key])return;
-    const next=()=>{if(gen===speechGeneration&&allowed()&&after){speechTimer=setTimeout(after,450);}};
-    const fallback=()=>{if(gen!==speechGeneration||!allowed())return;const v=localVoice();if(!v||!window.SpeechSynthesisUtterance){next();return;}
-      const u=new SpeechSynthesisUtterance(lines[key]);u.voice=v;u.lang='ko-KR';u.rate=.88;u.pitch=.88;u.volume=.70;utterance=u;u.onend=()=>{if(utterance===u)utterance=null;next();};u.onerror=()=>{if(utterance===u)utterance=null;next();};try{speechSynthesis.speak(u);}catch(_){utterance=null;next();}};
-    if(voiceFiles[key]){const a=new Audio(voiceFiles[key]);player=a;a.volume=.70;a.onended=()=>{if(player===a)player=null;next();};a.play().catch(()=>{if(player===a){player=null;fallback();}});}else fallback();
-  }
-  function voice(key){stopVoice();const gen=speechGeneration;speechTimer=setTimeout(()=>speakOne(key,gen,key==='Ø-003'?()=>speakOne('conflict-b',gen):null),320);}
+  let activated=false;
   for(const event of ['pointerdown','keydown','click'])document.addEventListener(event,e=>{if(e.isTrusted)activated=true;},true);
-  document.addEventListener('null:mute',e=>{if(e.detail)stopVoice();});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice();});
-  window.addEventListener('pagehide',()=>{stopVoice();ui?.setDrone(false);});
+  window.addEventListener('pagehide',()=>{ui?.setDrone(false);});
   // An inline, skippable boot/recovery sequence. Never intercept exit or navigation.
   let sequence=null;
   const nodeStatus=document.querySelector('.connection-status');
@@ -97,19 +70,19 @@
   function connection(){if(state.loss||paused())return;state.loss=true;save();detailLog('[ERR] NULL-E009 / CONTROL CHANNEL INTERRUPTION RECORDED');runSequence(document.getElementById('records'),'ENIKK / CHANNEL RECOVERY',[
     ['[ERR] CONTROL CHANNEL / SIGNAL LOST',true],['[RUN] LOCAL RECORD BUFFER / RETAIN'],['[RUN] ALTERNATE CHANNEL / CHECK'],['[OK] CONNECTION / RESTORED']]);}
   function reboot(){if(state.reboot||paused()||!unlocked())return;state.reboot=true;save();detailLog('[ERR] NULL-E000 / REINITIALIZED WITH PREVIOUS SESSION OWNER');runSequence(document.getElementById('records'),'ENIKK / VIRTUAL SYSTEM RESTART',[
-    ['[ERR] TERMINATION / UNVERIFIED',true],['[RUN] VOLATILE BUFFER / REBUILD'],['[OK] RECORD INDEX / RETAINED'],['[ERR] SESSION OWNER / UNCHANGED',true]]);voice('reboot');document.title='NULL ARCHIVE | REINITIALIZED';}
+    ['[ERR] TERMINATION / UNVERIFIED',true],['[RUN] VOLATILE BUFFER / REBUILD'],['[OK] RECORD INDEX / RETAINED'],['[ERR] SESSION OWNER / UNCHANGED',true]]);document.title='NULL ARCHIVE | REINITIALIZED';}
   let active='';
   if(dialog){createCCTV();if(state.loss)detailLog('[ERR] NULL-E009 / CONTROL CHANNEL INTERRUPTION RECORDED');if(state.reboot)detailLog('[ERR] NULL-E000 / REINITIALIZED WITH PREVIOUS SESSION OWNER');new MutationObserver(()=>{
     if(dialog.open){active=record();syncDrone();}
-    else{const previous=active;active='';stopVoice();restoreCode();ui?.setDrone(false);document.title=title;syncCamera();if(previous==='Ø-003'&&seen('Ø-003'))connection();if(previous==='Ø-000'&&json(AN).ending)reboot();}
+    else{const previous=active;active='';restoreCode();ui?.setDrone(false);document.title=title;syncCamera();if(previous==='Ø-003'&&seen('Ø-003'))connection();if(previous==='Ø-000'&&json(AN).ending)reboot();}
   }).observe(dialog,{attributes:true,attributeFilter:['open']});}
-  document.addEventListener('null:scene',e=>{const key=e.detail;if(paused())return;voice(key);
+  document.addEventListener('null:scene',e=>{const key=e.detail;if(paused())return;
     if(key==='Ø-001'){syncCamera();document.title='NULL ARCHIVE | CHECKSUM MISMATCH';}
     if(key==='Ø-002'){communication();document.title='NULL ARCHIVE | SIGNAL CORRUPTED';}
     if(key==='Ø-003'){corruptCode();document.title='NULL ARCHIVE | TWO VALID DIRECTIVES';}
     if(key==='Ø-000'&&unlocked())document.title='NULL ARCHIVE | NEXT SESSION EXISTS';
   });
-  document.addEventListener('null:pause',e=>{if(e.detail){stopSequence();stopVoice();restoreCode();document.title=title;document.querySelectorAll('.nd-communication').forEach(n=>n.remove());}syncCamera();syncDrone();});
-  document.addEventListener('null:reset',()=>{state.loss=false;state.reboot=false;save();document.querySelectorAll('.nd-log').forEach(n=>n.remove());stopSequence();stopVoice();restoreCode();document.title=title;syncCamera();syncDrone();});
+  document.addEventListener('null:pause',e=>{if(e.detail){stopSequence();restoreCode();document.title=title;document.querySelectorAll('.nd-communication').forEach(n=>n.remove());}syncCamera();syncDrone();});
+  document.addEventListener('null:reset',()=>{state.loss=false;state.reboot=false;save();document.querySelectorAll('.nd-log').forEach(n=>n.remove());stopSequence();restoreCode();document.title=title;syncCamera();syncDrone();});
   window.addEventListener('pageshow',()=>{syncCamera();syncDrone();});
 })();

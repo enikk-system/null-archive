@@ -39,6 +39,7 @@
   }
   function toggle() {
     state.paused = !state.paused; save(); updateControls();
+    document.dispatchEvent(new CustomEvent('null:pause',{detail:state.paused}));
     if (dialog) {
       if (state.paused) { clearEffect(); stopAudio(); }
       else if (dialog.open) begin();
@@ -209,6 +210,7 @@
       const accepted = before ? (typeof progress !== 'undefined' && progress !== before) : beforeSaved !== JSON.stringify(read(BASE));
       if (!accepted) return;
       const paused = state.paused; state = fresh(); state.paused = paused; save(); clearEffect(); activeId = ''; updateControls(); updateLogs();
+      document.dispatchEvent(new Event('null:reset'));
     });
   }
   // Restore extension-only log lines after the original module refreshes its own dynamic lines.

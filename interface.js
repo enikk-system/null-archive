@@ -8,6 +8,7 @@
   const dialog = document.getElementById('recordDialog');
   let muted = read(KEY) === '1', context = null, master = null, anomalyBus = null, lastClick = -Infinity;
   let pendingCue = null;
+  let drone = null, droneWanted = false;
   let pendingArrival = read(ARRIVAL,'sessionStorage') === '1' && !!dialog;
   const controls = [];
   const Audio = window.AudioContext || window.webkitAudioContext;
@@ -28,6 +29,8 @@
   function syncMute(){
     for(const b of controls){b.textContent=muted?'음향 OFF':'음향 ON';b.setAttribute('aria-label',muted?'음향 켜기':'음소거');b.setAttribute('aria-pressed',String(muted));b.classList.toggle('is-muted',muted);}
     if(master && context) {const t=context.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(muted||document.hidden?0:.60,t);}
+    document.dispatchEvent(new CustomEvent('null:mute',{detail:muted}));
+    syncDrone();
   }
   function initialize(){
     if(!Audio || muted) return null;
@@ -37,7 +40,7 @@
       return context;
     } catch (_) {return null;}
   }
-  function onRunning(){arrival();if(pendingCue){const cue=pendingCue;pendingCue=null;if(performance.now()-cue.at<500)play(cue.kind,cue.anomalous);}}
+  function onRunning(){syncDrone();arrival();if(pendingCue){const cue=pendingCue;pendingCue=null;if(performance.now()-cue.at<500)play(cue.kind,cue.anomalous);}}
   function arrival(){if(pendingArrival && context?.state==='running' && !muted && !document.hidden){pendingArrival=false;write(ARRIVAL,'0','sessionStorage');play('recover');}}
   function play(kind, anomalous=false){
     if(muted || document.hidden || !context || !master) return;
@@ -57,6 +60,15 @@
       document.dispatchEvent(new CustomEvent('null:audio-cue',{detail:kind}));
     } catch (_) {}
   }
+  // Quiet original low-frequency signal. Shares the existing master gain/mute.
+  function syncDrone(){
+    const allowed=droneWanted && !muted && !document.hidden && context?.state==='running' && master;
+    if(!allowed && drone){try{drone.g.disconnect();drone.os.forEach(o=>{o.stop();o.disconnect();});}catch(_){}drone=null;}
+    if(!allowed || drone)return;
+    try{const g=context.createGain();g.gain.value=.018;g.connect(master);const os=[72,76,113].map((hz,i)=>{const o=context.createOscillator();o.type='sine';o.frequency.value=hz;const level=context.createGain();level.gain.value=i===2?.23:.65;o.connect(level);level.connect(g);o.start();o.onended=()=>level.disconnect();return o;});drone={g,os};}catch(_){}
+  }
+  function setDrone(on){droneWanted=!!on;syncDrone();}
+  function scene(kind){document.dispatchEvent(new CustomEvent('null:scene',{detail:kind}));}
   function stopAnomaly(){if(anomalyBus){try{anomalyBus.disconnect();}catch(_){}anomalyBus=null;}}
   function toggle(){muted=!muted;write(KEY,muted?'1':'0');if(muted){pendingCue=null;stopAnomaly();}syncMute();if(!muted){initialize();if(context?.state==='running')play('click');}}
   function muteButton(cls){const b=make('button','na-mute '+cls);b.type='button';b.addEventListener('click',toggle);controls.push(b);return b;}
@@ -66,7 +78,7 @@
   window.addEventListener('storage',e=>{if(e.key===KEY){muted=e.newValue==='1';if(muted)stopAnomaly();syncMute();}});
   window.addEventListener('pageshow',()=>{muted=read(KEY)==='1';syncMute();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAnomaly();syncMute();});
-  window.addEventListener('pagehide',()=>{stopAnomaly();if(context&&context.state==='running')context.suspend().catch(()=>{});});
+  window.addEventListener('pagehide',()=>{stopAnomaly();setDrone(false);if(context&&context.state==='running')context.suspend().catch(()=>{});});
   // Browser autoplay rules: unlock from an actual gesture, never force playback.
   for(const event of ['pointerdown','keydown','click'])document.addEventListener(event,e=>{if(e.isTrusted && !muted && !e.target.closest?.('.na-mute'))initialize();},true);
   // Only try the automatic arrival cue where the browser grants activation.
@@ -100,11 +112,11 @@
   function startEntry(stage){if(!entry)return;endEntry();const config=stages[stage];if(!config)return;
     entryPanel=buildLoader(config.title,'na-entry-loader');document.getElementById('retry').before(entryPanel.panel);entry.setAttribute('aria-busy','true');play('start');entryJob=animate(entryPanel,config.steps,config.duration);
   }
-  function finishEntry(stage){endEntry();play(stage===1?'warning':stage===2?'deny':'recover');}
+  function finishEntry(stage){endEntry();play(stage===1?'warning':stage===2?'deny':'recover');scene('entry-'+stage);}
   function entryFailure(){play('deny');if(entryPanel){entryPanel.label.textContent='통제 명령 거부 / 재검증 중';entryPanel.panel.classList.add('na-loader-error');}}
   function transfer(path){endEntry();entryPanel=buildLoader('미인가 연결 경로 복구','na-entry-loader');document.getElementById('retry').before(entryPanel.panel);play('recover');entryJob=animate(entryPanel,['NODE / RESOLVE','SESSION / TRANSFER'],650,()=>{write(ARRIVAL,'1','sessionStorage');window.location.href=path;});}
-  function anomaly(id){play(id==='Ø-001'?'warning':id==='Ø-002'?'corrupt':id==='Ø-003'?'conflict':'ending',true);}
-  window.NULL_INTERFACE={play,stopAnomaly,startEntry,finishEntry,entryFailure,transfer,anomaly};
+  function anomaly(id){play(id==='Ø-001'?'warning':id==='Ø-002'?'corrupt':id==='Ø-003'?'conflict':'ending',true);scene(id);}
+  window.NULL_INTERFACE={play,stopAnomaly,startEntry,finishEntry,entryFailure,transfer,anomaly,setDrone,isMuted:()=>muted};
 
   // ARCHIVE: defer the original record/search handler briefly, without changing it.
   let job=null,replaying=false;

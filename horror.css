@@ -1,0 +1,18 @@
+/* NULL ARCHIVE / BUILD 02.014 / localized effects, no flashes */
+.anomaly-settings{display:grid;justify-items:center;gap:8px;margin:16px auto 0;max-width:420px;padding:0 6px}
+.anomaly-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;width:auto;margin:0;padding:9px 13px;border:1px solid #52606b;background:#151b21;color:#bbc4cc;font:inherit;font-size:12px;line-height:1.5;cursor:pointer;white-space:normal;text-align:center;overflow-wrap:anywhere}
+.anomaly-button:hover{background:#252027;border-color:#a55e64;color:#e3a1a1}.anomaly-button:focus-visible{outline:2px solid #e3a1a1;outline-offset:3px}.anomaly-button:disabled{opacity:.75;cursor:default}
+.anomaly-caption{display:block;color:#94a0aa;font-size:11px;line-height:1.6;text-align:center;overflow-wrap:anywhere}
+.record-dialog .anomaly-doc-toggle{margin:0 0 14px;font-size:11px;min-height:44px}
+.record-dialog .anomaly-event{margin:0 0 28px;padding:14px;border:1px solid #805055;border-left:3px solid #bc5555;background:#1c1518;color:#e3a1a1;overflow-wrap:anywhere}
+.anomaly-kicker{display:block;color:#c8888d;font:10px/1.65 var(--mono,monospace);letter-spacing:.04em;overflow-wrap:anywhere}
+.record-dialog .anomaly-event h3{margin:8px 0 10px;font-size:17px;line-height:1.5;color:#e3a1a1}
+.record-dialog .anomaly-event p{color:#d7b9ba;font-size:14px;line-height:1.8;margin:0 0 12px}
+.record-dialog .anomaly-event p:last-child{margin-bottom:0}
+.anomaly-order{padding:10px;margin:10px 0;border:1px solid #64454b;background:#141317}
+.record-dialog .anomaly-order p{margin:4px 0 0;color:#ded0d1}
+.record-dialog .anomaly-cross{margin-top:14px!important;border-top:1px dashed #805055;padding-top:10px}
+.anomaly-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.anomaly-actions .anomaly-caption{text-align:left}
+.anomaly-altered{color:inherit}.anomaly-erased{background:#030405;color:#030405;border:1px solid #38414a;letter-spacing:-.06em;overflow-wrap:anywhere;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.anomaly-log,.anomaly-entry-log{overflow-wrap:anywhere}
+@media(min-width:768px){.record-dialog .anomaly-event{padding:20px}.record-dialog .anomaly-event h3{font-size:19px}}

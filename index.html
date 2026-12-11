@@ -1,49 +1,51 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NULL ARCHIVE | ENIKK</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b0e">
+  <title>NULL ARCHIVE | ARK-Ø</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <main class="terminal">
-
-        <header>
-            <h1>NULL ARCHIVE</h1>
-            <p>ENIKK INTERNAL SECURITY SYSTEM</p>
-        </header>
-
-        <section class="access-panel">
-
-            <p class="warning">
-                ● UNAUTHORIZED ACCESS DETECTED
-            </p>
-
-            <div class="error-code">403</div>
-
-            <h2 id="status">접근 권한이 없습니다.</h2>
-
-            <p id="message">
-                요청하신 기록보존소는 존재하지 않습니다.
-            </p>
-
-            <p id="visitor">인가된 열람자 : 0명</p>
-
-            <button id="retry">접속 재시도</button>
-
-        </section>
-
-        <footer>
-            <p>ARK CENTRAL ADMINISTRATION</p>
-            <p>THIS ARCHIVE DOES NOT EXIST.</p>
-        </footer>
-
-    </main>
-
-    <script src="script.js"></script>
-
+  <main class="terminal" id="terminal" data-phase="0">
+    <header class="masthead">
+      <div class="brand">
+        <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M60 8 L105 34 L105 86 L60 112 L15 86 L15 34 Z"/>
+            <circle cx="60" cy="60" r="35"/><circle cx="60" cy="60" r="22"/>
+            <path d="M60 15 V25 M60 95 V105 M15 60 H25 M95 60 H105"/>
+            <path d="M37 83 L83 37" stroke-width="4"/>
+          </g><circle cx="60" cy="60" r="4" fill="#bc5555"/>
+        </svg>
+        <div><p class="eyebrow">ARK / INTERNAL NETWORK</p><h1>NULL ARCHIVE</h1><p class="subtitle">UNREGISTERED RECORDS PRESERVATION SYSTEM</p></div>
+      </div>
+      <div class="node"><span>NODE / ARK-Ø-000</span><span class="node-state" id="nodeState">● RESTRICTED</span></div>
+    </header>
+    <div class="system-strip"><span>ENIKK / SECURITY CONTROL</span><span id="sessionLabel">SESSION / UNREGISTERED</span></div>
+    <div class="workspace">
+      <section class="access-panel" aria-labelledby="status">
+        <div class="panel-label"><span>01 / ACCESS CONTROL</span><span id="phaseLabel">00 / 03</span></div>
+        <div class="warning">■ UNAUTHORIZED ACCESS DETECTED</div>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <div class="error-code">403</div>
+          <h2 id="status">접근을 불허합니다.</h2>
+          <p id="message">요청한 기록보존소는 등록되어 있지 않습니다.</p>
+          <p id="visitor">인가된 열람자 : 0명</p>
+        </div>
+        <button id="retry" type="button"><span id="buttonText">접속 재시도</span><span aria-hidden="true">↗</span></button>
+        <p class="panel-note">인가되지 않은 연결에 대한 접근 통제 절차가 적용됩니다.</p>
+      </section>
+      <aside class="diagnostics" aria-label="시스템 진단">
+        <div class="panel-label"><span>02 / SYSTEM DIAGNOSTICS</span><span>ENIKK</span></div>
+        <dl class="metrics"><div><dt>관리 주체</dt><dd>ENIKK</dd></div><div><dt>시설 등록</dt><dd>NOT FOUND</dd></div><div><dt>열람 인가</dt><dd>000</dd></div><div><dt>접근 통제</dt><dd id="controlState">ACTIVE</dd></div></dl>
+        <div class="log-label">EVENT BUFFER <span>LOCAL SESSION</span></div>
+        <ol id="eventLog" class="event-log" role="log" aria-live="off"></ol>
+      </aside>
+    </div>
+    <footer class="system-footer"><div class="footer-line"><span>ARK / SECURITY PROTOCOL</span><span>BUILD 02.010</span></div><p class="final-notice">THIS ARCHIVE DOES NOT EXIST.</p><small>승리의 여신: 니케 비공식 팬 창작물 · 화면의 경고 및 시스템 기록은 허구의 연출입니다.</small></footer>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>

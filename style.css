@@ -1,253 +1,39 @@
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 24px;
-    background: #090b0e;
-    color: #b7bfc8;
-    font-family: "Malgun Gothic", sans-serif;
-    line-height: 1.8;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.terminal {
-    width: 100%;
-    max-width: 480px;
-}
-
-header {
-    border-bottom: 1px solid #343a40;
-    padding-bottom: 20px;
-}
-
-header h1 {
-    font-family: monospace;
-    font-size: 28px;
-    letter-spacing: 3px;
-    margin: 0;
-}
-
-header p {
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: #737e88;
-}
-
-.access-panel {
-    padding: 32px 0;
-}
-
-.warning {
-    color: #a74c4c;
-    font-family: monospace;
-    font-size: 11px;
-}
-
-.error-code {
-    font-family: monospace;
-    font-size: 76px;
-    color: #b94f4f;
-    line-height: 1.3;
-}
-
-h2 {
-    font-size: 22px;
-}
-
-#message, #visitor {
-    font-size: 14px;
-    color: #929ba3;
-}
-
-button {
-    width: 100%;
-    margin-top: 24px;
-    padding: 15px;
-    background: transparent;
-    border: 1px solid #565b62;
-    color: #b7bfc8;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #20252b;
-}
-
-button:disabled {
-    opacity: 0.5;
-    cursor: default;
-}
-
-footer {
-    border-top: 1px solid #343a40;
-    padding-top: 20px;
-    text-align: center;
-    font-family: monospace;
-    font-size: 10px;
-    color: #737e88;
-}
-
-footer p:last-child {
-    color: #8f4141;
-}
-
-/* PC 화면 설정 */
-@media (min-width: 768px) {
-    .terminal {
-        max-width: 600px;
-        border: 1px solid #343a40;
-        padding: 40px;
-    }
-
-    header h1 {
-        font-size: 36px;
-    }
-}
-
-
-
-/* =================================
-   NULL ARCHIVE
-   ENIKK SECURITY INTERFACE
-   ================================= */
-
-body {
-    min-height: 100dvh;
-    background-color: #080a0c;
-    background-image:
-        linear-gradient(#ffffff03 1px, transparent 1px),
-        linear-gradient(90deg, #ffffff03 1px, transparent 1px);
-    background-size: 24px 24px;
-}
-
-/* 기록보존소 외곽 프레임 */
-
-.terminal {
-    position: relative;
-    padding: 24px;
-    border: 1px solid #41474e;
-    background: #0b0e11;
-    box-shadow: 0 0 40px #00000080;
-}
-
-/* 단말기 모서리 장식 */
-
-.terminal::before,
-.terminal::after {
-    content: "";
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    pointer-events: none;
-}
-
-.terminal::before {
-    top: -1px;
-    left: -1px;
-    border-top: 2px solid #8c969f;
-    border-left: 2px solid #8c969f;
-}
-
-.terminal::after {
-    bottom: -1px;
-    right: -1px;
-    border-bottom: 2px solid #8c969f;
-    border-right: 2px solid #8c969f;
-}
-
-/* 보안 경고 영역 */
-
-.warning {
-    background: #251517;
-    border-left: 3px solid #a74c4c;
-    padding: 8px 10px;
-    color: #d27575;
-    overflow-wrap: anywhere;
-}
-
-/* 접근 오류 코드 */
-
-.error-code {
-    letter-spacing: 8px;
-    text-shadow: 0 0 15px #b94f4f33;
-}
-
-/* 접속 버튼 */
-
-button {
-    min-height: 48px;
-    border-color: #8e4646;
-    background: #1b1012;
-    color: #ce8181;
-    transition: background 0.2s;
-}
-
-button:hover {
-    background: #35191c;
-}
-
-button:active {
-    background: #502327;
-}
-
-/* 하단 보안 경계선 */
-
-footer::after {
-    content: "";
-    display: block;
-    height: 5px;
-    margin-top: 20px;
-    background: repeating-linear-gradient(
-        -45deg,
-        #713535 0px,
-        #713535 4px,
-        transparent 4px,
-        transparent 8px
-    );
-}
-
-/* 작은 모바일 화면 */
-
-@media (max-width: 480px) {
-
-    body {
-        padding: 16px;
-    }
-
-    .terminal {
-        padding: 20px;
-    }
-
-    header h1 {
-        font-size: 24px;
-        letter-spacing: 2px;
-    }
-
-    .error-code {
-        font-size: 64px;
-    }
-
-    h2 {
-        font-size: 20px;
-    }
-
-    button {
-        font-size: 15px;
-    }
-}
-
-/* PC 화면 */
-
-@media (min-width: 768px) {
-
-    .terminal {
-        padding: 40px;
-    }
-}
+:root{color-scheme:dark;--bg:#090b0e;--panel:#11161b;--line:#38414a;--text:#bbc4cc;--muted:#87949e;--red:#d27575;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;padding:20px 14px;background:radial-gradient(ellipse at 50% 0%,#151c23 0,transparent 65%),linear-gradient(#ffffff03 1px,transparent 1px),linear-gradient(90deg,#ffffff03 1px,transparent 1px),var(--bg);background-size:auto,24px 24px,24px 24px,auto;color:var(--text);font:14px/1.75 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;display:grid;place-items:center;overflow-wrap:anywhere}
+.terminal{width:100%;max-width:1040px;border:1px solid var(--line);background:#0b0e12;box-shadow:0 20px 70px #0009;position:relative}
+.terminal::before,.terminal::after{content:"";position:absolute;width:16px;height:16px;pointer-events:none;z-index:1}
+.terminal::before{top:-1px;left:-1px;border-top:2px solid #9aa6ae;border-left:2px solid #9aa6ae}
+.terminal::after{bottom:-1px;right:-1px;border-bottom:2px solid #9aa6ae;border-right:2px solid #9aa6ae}
+.masthead{padding:21px 16px 16px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.emblem{width:54px;height:54px;flex-shrink:0;color:#aeb8bf}
+.eyebrow,.subtitle,.brand h1{margin:0;font-family:var(--mono)}
+.eyebrow{font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.brand h1{font-size:clamp(21px,6.4vw,38px);letter-spacing:.09em;line-height:1.3;color:#dce2e7}
+.subtitle{font-size:9px;color:var(--muted);line-height:1.5;margin-top:5px}
+.node{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font:10px/1.6 var(--mono);color:var(--muted);border-top:1px solid #262e35;padding-top:10px}
+.node-state{color:var(--red)}
+.system-strip,.panel-label,.footer-line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:10px/1.6 var(--mono);letter-spacing:.025em;color:var(--muted)}
+.system-strip{background:#151a20;border-block:1px solid var(--line);padding:10px 16px}
+.workspace{display:grid;gap:12px;padding:12px}
+.access-panel,.diagnostics{min-width:0;border:1px solid var(--line);background:var(--panel);padding:16px}
+.panel-label{padding-bottom:12px;border-bottom:1px solid #303840}
+.warning{margin:20px 0 8px;background:#251719;border-left:3px solid #bc5555;color:var(--red);padding:9px 10px;font:11px/1.5 var(--mono)}
+.error-code{font:normal clamp(70px,20vw,108px)/1.12 var(--mono);letter-spacing:.05em;color:var(--red);margin:4px 0 10px}
+.result{min-height:220px}
+h2{font-size:21px;line-height:1.55;margin:0 0 12px;color:#d3dae0;word-break:keep-all;overflow-wrap:anywhere}
+#message,#visitor{margin:0 0 10px;color:var(--text);font-size:14px;word-break:keep-all;overflow-wrap:anywhere}
+#visitor{color:var(--muted);font-size:12px}
+#retry{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:12px 16px;margin-top:12px;background:#221719;border:1px solid #885050;color:#e5b0b0;font:inherit;font-weight:600;text-align:left;cursor:pointer;border-radius:0}
+#retry:hover{background:#342022}#retry:active{background:#442629}#retry:disabled{opacity:.65;cursor:wait}#retry:focus-visible{outline:2px solid #e5b0b0;outline-offset:3px}
+.panel-note{font-size:11px;color:var(--muted);margin:10px 0 0}
+.metrics{margin:12px 0 18px;font-size:12px}.metrics div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #262e35}.metrics dt{color:var(--muted)}.metrics dd{margin:0;font-family:var(--mono);text-align:right}
+.log-label{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font:10px/1.5 var(--mono);margin-bottom:8px}
+.event-log{list-style:none;margin:0;padding:10px;background:#090c10;border:1px solid #29313a;font:11px/1.7 var(--mono);min-height:120px;max-height:200px;overflow:auto;overscroll-behavior:contain;color:#98a4ae}
+.event-log li+li{margin-top:5px}.event-log .err{color:var(--red)}
+.system-footer{border-top:1px solid var(--line);padding:14px 16px 18px}.final-notice{margin:12px 0 6px;color:var(--red);font:11px/1.6 var(--mono);letter-spacing:.08em}.system-footer small{display:block;color:var(--muted);font-size:10px;line-height:1.6}
+.system-footer::after{content:"";display:block;height:4px;margin-top:15px;background:repeating-linear-gradient(-45deg,#713535 0 4px,transparent 4px 9px)}
+[data-phase="3"] .access-panel{border-color:#885050}[data-phase="3"] #visitor,[data-phase="3"] #controlState{color:var(--red)}
+@media(min-width:800px){body{padding:36px}.masthead{flex-direction:row;justify-content:space-between;align-items:center;padding:28px}.emblem{width:76px;height:76px}.subtitle{font-size:11px}.node{flex-direction:column;text-align:right;border:0;padding:0}.system-strip{padding-inline:28px}.workspace{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);padding:20px;gap:16px}.access-panel,.diagnostics{padding:24px}.result{min-height:240px}h2{font-size:26px}.system-footer{padding:16px 28px 20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

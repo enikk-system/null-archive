@@ -1,0 +1,791 @@
+
+/* ====================================
+   NULL ARCHIVE
+   INTERNAL DATABASE DESIGN
+   MOBILE FIRST
+   ==================================== */
+
+:root {
+    --background: #080a0c;
+    --panel: #0d1014;
+    --border: #343a40;
+    --text: #b7bfc8;
+    --muted: #78838d;
+    --danger: #c45c5c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    background-image:
+        linear-gradient(#ffffff03 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff03 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text);
+    font-family: "Malgun Gothic", sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 상단 헤더 */
+
+.system-header {
+    padding: 24px 20px;
+    background: #0b0e11;
+    border-bottom: 1px solid var(--border);
+}
+
+.system-code {
+    font-family: monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.brand h1 {
+    margin: 4px 0;
+    font-family: monospace;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.brand p {
+    margin: 0;
+    font-family: monospace;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.connection-status {
+    margin-top: 16px;
+    color: var(--danger);
+    font-family: monospace;
+    font-size: 11px;
+}
+
+/* 보안 경고 */
+
+.security-alert {
+    padding: 12px 20px;
+    background: #251517;
+    border-bottom: 1px solid #633333;
+    color: #d27575;
+    font-size: 12px;
+}
+
+/* 전체 레이아웃 */
+
+.layout {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.sidebar {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.section-label {
+    color: var(--muted);
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+/* 메뉴 */
+
+nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    background: #13171c;
+    text-align: center;
+    font-size: 12px;
+}
+
+nav a:hover {
+    background: #251517;
+    color: var(--danger);
+    border-color: #754040;
+}
+
+.system-info {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.system-info p {
+    margin: 3px 0;
+}
+
+/* 콘텐츠 패널 */
+
+.content {
+    min-width: 0;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 2px solid #59626b;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.panel h2 {
+    margin: 8px 0 18px;
+    font-size: 21px;
+}
+
+.notice {
+    padding: 12px;
+    margin: 20px 0;
+    background: #251517;
+    border-left: 3px solid var(--danger);
+    color: #d27575;
+    font-size: 13px;
+}
+
+/* 시스템 통계 */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.stat {
+    padding: 12px 6px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.stat span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.stat strong {
+    display: block;
+    font-family: monospace;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.danger {
+    color: var(--danger);
+}
+
+.muted {
+    color: var(--muted);
+    font-family: monospace;
+    font-size: 10px;
+}
+
+/* 기밀 기록 카드 */
+
+.record {
+    padding: 16px;
+    border: 1px solid var(--border);
+    background: #11151a;
+    margin-bottom: 10px;
+}
+
+.record-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: monospace;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.record-status {
+    color: var(--danger);
+    border: 1px solid #633333;
+    padding: 2px 6px;
+}
+
+.record h3 {
+    margin: 12px 0 4px;
+    font-size: 16px;
+}
+
+.record p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.restricted {
+    border-color: #633333;
+    background: #160e10;
+}
+
+.restricted h3 {
+    color: var(--danger);
+}
+
+/* 열람 통제 지침 */
+
+.protocol-list {
+    padding-left: 22px;
+}
+
+.protocol-list li {
+    margin-bottom: 12px;
+}
+
+/* 시스템 로그 */
+
+.log-box {
+    background: #06080a;
+    padding: 14px;
+    border: 1px solid var(--border);
+    font-family: monospace;
+    font-size: 11px;
+}
+
+.log-box p {
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+/* 하단 정보 */
+
+.system-footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 16px;
+    text-align: center;
+    font-family: monospace;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.system-footer a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 24px;
+    border: 1px solid var(--border);
+}
+
+.disclaimer {
+    display: block;
+    margin-top: 20px;
+    color: var(--muted);
+}
+
+/* 작은 모바일 화면 */
+
+@media (max-width: 360px) {
+    .layout {
+        padding: 10px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .brand h1 {
+        font-size: 24px;
+    }
+}
+
+/* PC 및 넓은 태블릿 화면 */
+
+@media (min-width: 900px) {
+
+    .system-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 28px 40px;
+    }
+
+    .brand h1 {
+        font-size: 36px;
+    }
+
+    .connection-status {
+        margin-top: 0;
+    }
+
+    .security-alert {
+        padding-left: 40px;
+    }
+
+    .layout {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+        padding: 32px;
+    }
+
+    .sidebar {
+        position: sticky;
+        top: 24px;
+        margin-bottom: 0;
+    }
+
+    nav {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        justify-content: flex-start;
+        padding-left: 14px;
+    }
+
+    .panel {
+        padding: 28px;
+    }
+
+    .record h3 {
+        font-size: 18px;
+    }
+
+    .stat strong {
+        font-size: 36px;
+    }
+}
+
+/* 화면 움직임 최소화 설정 지원 */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+
+/* ====================================
+   NULL ARCHIVE
+   CLASSIFIED DOCUMENT VIEWER
+   ==================================== */
+
+
+/* 문서 열람 버튼 */
+
+.record-button {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 16px;
+    padding: 12px;
+    background: #15191e;
+    border: 1px solid #41474e;
+    color: #b7bfc8;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.record-button:hover {
+    background: #251517;
+    border-color: #8e4646;
+    color: #d27575;
+}
+
+.restricted .record-button {
+    color: #c45c5c;
+    border-color: #633333;
+    background: #160e10;
+}
+
+
+/* 문서 열람 중 배경 스크롤 제한 */
+
+body.document-open {
+    overflow: hidden;
+}
+
+
+/* 기밀문서 열람 창 */
+
+.record-dialog {
+    position: fixed;
+    inset: 0;
+    width: calc(100% - 20px);
+    max-width: 850px;
+    max-height: 92vh;
+    max-height: 92dvh;
+    margin: auto;
+    padding: 0;
+    background: #0b0e11;
+    border: 1px solid #59626b;
+    color: #b7bfc8;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 0 50px #000000;
+}
+
+
+/* 문서 열람 시 배경 어둡게 처리 */
+
+.record-dialog::backdrop {
+    background: #000000d9;
+}
+
+
+/* 문서 상단 헤더 */
+
+.document-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px;
+    background: #11151a;
+    border-bottom: 1px solid #41474e;
+}
+
+.document-code {
+    margin-top: 4px;
+    font-family: monospace;
+    font-size: 11px;
+    color: #b7bfc8;
+}
+
+.document-close {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background: #15191e;
+    border: 1px solid #41474e;
+    color: #b7bfc8;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+
+/* 문서 내용 */
+
+.document-content {
+    padding: 20px;
+}
+
+.document-warning {
+    margin-bottom: 20px;
+    padding: 10px;
+    border-left: 3px solid #a74c4c;
+    background: #251517;
+    color: #d27575;
+    font-size: 12px;
+}
+
+#documentTitle {
+    margin: 20px 0;
+    color: #d0d5da;
+    font-size: 23px;
+    line-height: 1.5;
+}
+
+
+/* 문서 정보 표 */
+
+.document-meta {
+    margin-bottom: 32px;
+    border: 1px solid #41474e;
+    background: #101419;
+}
+
+.metadata-row {
+    display: grid;
+    grid-template-columns: minmax(80px, 1fr)
+                           minmax(0, 1.5fr);
+    gap: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #30363c;
+    font-size: 12px;
+}
+
+.metadata-row:last-child {
+    border-bottom: none;
+}
+
+.metadata-label {
+    color: #929ba3;
+}
+
+.metadata-value {
+    color: #b7bfc8;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* 소설 본문 */
+
+.document-section {
+    margin-bottom: 32px;
+}
+
+.document-section h3 {
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #343a40;
+    color: #c7cdd3;
+    font-size: 17px;
+}
+
+.document-body p {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* 문서 종료 경고 */
+
+.document-closing {
+    margin: 32px 0 20px;
+    padding: 15px;
+    background: #251517;
+    border: 1px solid #633333;
+    color: #d27575;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.document-footer {
+    margin-top: 24px;
+    text-align: center;
+    color: #78838d;
+    font-family: monospace;
+    font-size: 10px;
+}
+
+
+/* 키보드 조작 지원 */
+
+.record-button:focus-visible,
+.document-close:focus-visible {
+    outline: 2px solid #d27575;
+    outline-offset: 3px;
+}
+
+
+/* 모바일 화면 */
+
+@media (max-width: 480px) {
+
+    .record-dialog {
+        width: 100%;
+        max-width: none;
+        max-height: 100vh;
+        max-height: 100dvh;
+        height: 100%;
+        border: none;
+    }
+
+    .document-content {
+        padding: 18px;
+    }
+
+    .document-body p {
+        font-size: 15px;
+        line-height: 2;
+    }
+
+    #documentTitle {
+        font-size: 21px;
+    }
+
+}
+
+
+/* PC 화면 */
+
+@media (min-width: 900px) {
+
+    .document-content {
+        padding: 40px 48px;
+    }
+
+    #documentTitle {
+        font-size: 30px;
+    }
+
+    .document-body p {
+        font-size: 16px;
+    }
+
+    .document-section h3 {
+        font-size: 20px;
+    }
+
+    .metadata-row {
+        font-size: 14px;
+    }
+
+}
+
+
+
+/* ========================================
+   NULL ARCHIVE
+   STEP 8 : ANOMALOUS RECORD SYSTEM
+   ======================================== */
+
+
+/* 기록 검색 영역 */
+
+.archive-search {
+    margin: 20px 0 24px;
+    padding: 14px;
+    border: 1px solid #41474e;
+    background: #090c0f;
+}
+
+.archive-search label {
+    display: block;
+    margin-bottom: 8px;
+    color: #929ba3;
+    font-size: 12px;
+}
+
+.search-row {
+    display: flex;
+    gap: 8px;
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid #41474e;
+    background: #11151a;
+    color: #b7bfc8;
+    font-family: inherit;
+    font-size: 16px;
+    border-radius: 0;
+}
+
+.search-row input::placeholder {
+    color: #78838d;
+}
+
+.search-row button {
+    flex-shrink: 0;
+    min-height: 46px;
+    padding: 10px 18px;
+    background: #251517;
+    border: 1px solid #8e4646;
+    color: #ce8181;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.search-row input:focus-visible,
+.search-row button:focus-visible {
+    outline: 2px solid #d27575;
+    outline-offset: 2px;
+}
+
+#searchResult {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: #929ba3;
+}
+
+
+/* 삭제된 행동수칙 */
+
+.deleted-rule {
+    text-decoration: line-through;
+    color: #78838d;
+}
+
+
+/* 존재하지 않는 제6항 */
+
+#hiddenProtocol {
+    padding: 12px;
+    background: #251517;
+    border-left: 3px solid #a74c4c;
+    color: #d27575;
+}
+
+
+/* 비정상 시스템 로그 */
+
+.dynamic-log {
+    color: #d27575;
+}
+
+
+/* 테스트용 초기화 버튼 */
+
+.reset-progress {
+    display: block;
+    margin: 20px auto 0;
+    min-height: 44px;
+    padding: 8px 14px;
+    background: transparent;
+    border: 1px solid #343a40;
+    color: #929ba3;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.reset-progress:hover {
+    border-color: #a74c4c;
+    color: #d27575;
+}
+
+
+/* 작은 모바일 화면 */
+
+@media (max-width: 360px) {
+
+    .archive-search {
+        padding: 10px;
+    }
+
+    .search-row button {
+        padding: 10px 12px;
+    }
+
+}

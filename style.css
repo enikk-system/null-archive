@@ -1,0 +1,253 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    background: #090b0e;
+    color: #b7bfc8;
+    font-family: "Malgun Gothic", sans-serif;
+    line-height: 1.8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.terminal {
+    width: 100%;
+    max-width: 480px;
+}
+
+header {
+    border-bottom: 1px solid #343a40;
+    padding-bottom: 20px;
+}
+
+header h1 {
+    font-family: monospace;
+    font-size: 28px;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+header p {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #737e88;
+}
+
+.access-panel {
+    padding: 32px 0;
+}
+
+.warning {
+    color: #a74c4c;
+    font-family: monospace;
+    font-size: 11px;
+}
+
+.error-code {
+    font-family: monospace;
+    font-size: 76px;
+    color: #b94f4f;
+    line-height: 1.3;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+#message, #visitor {
+    font-size: 14px;
+    color: #929ba3;
+}
+
+button {
+    width: 100%;
+    margin-top: 24px;
+    padding: 15px;
+    background: transparent;
+    border: 1px solid #565b62;
+    color: #b7bfc8;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #20252b;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+footer {
+    border-top: 1px solid #343a40;
+    padding-top: 20px;
+    text-align: center;
+    font-family: monospace;
+    font-size: 10px;
+    color: #737e88;
+}
+
+footer p:last-child {
+    color: #8f4141;
+}
+
+/* PC 화면 설정 */
+@media (min-width: 768px) {
+    .terminal {
+        max-width: 600px;
+        border: 1px solid #343a40;
+        padding: 40px;
+    }
+
+    header h1 {
+        font-size: 36px;
+    }
+}
+
+
+
+/* =================================
+   NULL ARCHIVE
+   ENIKK SECURITY INTERFACE
+   ================================= */
+
+body {
+    min-height: 100dvh;
+    background-color: #080a0c;
+    background-image:
+        linear-gradient(#ffffff03 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff03 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/* 기록보존소 외곽 프레임 */
+
+.terminal {
+    position: relative;
+    padding: 24px;
+    border: 1px solid #41474e;
+    background: #0b0e11;
+    box-shadow: 0 0 40px #00000080;
+}
+
+/* 단말기 모서리 장식 */
+
+.terminal::before,
+.terminal::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+.terminal::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid #8c969f;
+    border-left: 2px solid #8c969f;
+}
+
+.terminal::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid #8c969f;
+    border-right: 2px solid #8c969f;
+}
+
+/* 보안 경고 영역 */
+
+.warning {
+    background: #251517;
+    border-left: 3px solid #a74c4c;
+    padding: 8px 10px;
+    color: #d27575;
+    overflow-wrap: anywhere;
+}
+
+/* 접근 오류 코드 */
+
+.error-code {
+    letter-spacing: 8px;
+    text-shadow: 0 0 15px #b94f4f33;
+}
+
+/* 접속 버튼 */
+
+button {
+    min-height: 48px;
+    border-color: #8e4646;
+    background: #1b1012;
+    color: #ce8181;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #35191c;
+}
+
+button:active {
+    background: #502327;
+}
+
+/* 하단 보안 경계선 */
+
+footer::after {
+    content: "";
+    display: block;
+    height: 5px;
+    margin-top: 20px;
+    background: repeating-linear-gradient(
+        -45deg,
+        #713535 0px,
+        #713535 4px,
+        transparent 4px,
+        transparent 8px
+    );
+}
+
+/* 작은 모바일 화면 */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 16px;
+    }
+
+    .terminal {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 24px;
+        letter-spacing: 2px;
+    }
+
+    .error-code {
+        font-size: 64px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    button {
+        font-size: 15px;
+    }
+}
+
+/* PC 화면 */
+
+@media (min-width: 768px) {
+
+    .terminal {
+        padding: 40px;
+    }
+}

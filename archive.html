@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NULL ARCHIVE | INTERNAL DATABASE</title>
+    <link rel="stylesheet" href="archive.css">
+</head>
+
+<body>
+
+    <!-- 상단 시스템 헤더 -->
+
+    <header class="system-header">
+
+        <div class="brand">
+            <div class="system-code">ARK-Ø-000 / CLASSIFIED</div>
+            <h1>NULL ARCHIVE</h1>
+            <p>ENIKK INTERNAL RECORDS DATABASE</p>
+        </div>
+
+        <div class="connection-status">
+            ● UNAUTHORIZED CONNECTION
+        </div>
+
+    </header>
+
+    <!-- 보안 경고 -->
+
+    <div class="security-alert">
+        ■ 경고 : 미인가 세션이 복구되었습니다.
+    </div>
+
+    <div class="layout">
+
+        <!-- 메뉴 -->
+
+        <aside class="sidebar">
+
+            <div class="section-label">DIRECTORY</div>
+
+            <nav>
+                <a href="#overview">시스템 개요</a>
+                <a href="#records">기밀 기록 목록</a>
+                <a href="#protocol">열람 통제 지침</a>
+                <a href="#logs">시스템 로그</a>
+            </nav>
+
+            <div class="system-info">
+                <p>관리 주체 : ENIKK</p>
+                <p>열람 인가 : 0</p>
+                <p>보안 등급 : NULL</p>
+                <p class="danger">접근 통제 : 실패</p>
+            </div>
+
+        </aside>
+
+        <!-- 메인 콘텐츠 -->
+
+        <main class="content">
+
+            <!-- 시스템 개요 -->
+
+            <section id="overview" class="panel">
+
+                <div class="section-label">SYSTEM OVERVIEW</div>
+
+                <h2>방주 영점 기록보존소</h2>
+
+                <p>
+                    본 기록보존소는 중앙정부의 공식 전산망에
+                    등록되어 있지 않습니다.
+                </p>
+
+                <p>
+                    모든 인간 및 니케에 대한 열람 인가가
+                    영구적으로 제한되어 있습니다.
+                </p>
+
+                <div class="notice">
+                    현재 접속 세션은 인가되지 않았습니다.
+                    추가적인 접근을 금지합니다.
+                </div>
+
+                <div class="statistics">
+
+                    <div class="stat">
+                        <span>인가된 열람자</span>
+                        <strong>000</strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>미인가 세션</span>
+                        <strong class="danger">001</strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>보존 기록</span>
+                        <strong>???</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- 기밀 기록 목록 -->
+
+            <section id="records" class="panel">
+
+                <div class="section-label">CLASSIFIED RECORDS</div>
+
+                <h2>기밀 기록 목록</h2>
+
+                <article class="record">
+
+                    <div class="record-top">
+                        <span>Ø-001</span>
+                        <span class="record-status">열람 제한</span>
+                    </div>
+
+                    <h3>귀환 인원 불일치 보고서</h3>
+                    <p>분류 : 지상 작전 / 인원 식별</p>
+
+                </article>
+
+                <article class="record">
+
+                    <div class="record-top">
+                        <span>Ø-002</span>
+                        <span class="record-status">격리</span>
+                    </div>
+
+                    <h3>기억 소거 실패 보고서</h3>
+                    <p>분류 : NIMPH / 기억 이상</p>
+
+                </article>
+
+                <article class="record">
+
+                    <div class="record-top">
+                        <span>Ø-003</span>
+                        <span class="record-status">열람 금지</span>
+                    </div>
+
+                    <h3>열람자 식별 오류</h3>
+                    <p>분류 : 미인가 세션 / 식별 불가</p>
+
+                </article>
+
+                <article class="record restricted">
+
+                    <div class="record-top">
+                        <span>Ø-000</span>
+                        <span class="record-status">말소</span>
+                    </div>
+
+                    <h3>████████████</h3>
+                    <p>분류 : 데이터 손실</p>
+
+                </article>
+
+                <p class="muted">
+                    RECORD ACCESS MODULE : OFFLINE
+                </p>
+
+            </section>
+
+            <!-- 열람 지침 -->
+
+            <section id="protocol" class="panel">
+
+                <div class="section-label">SECURITY PROTOCOL</div>
+
+                <h2>열람 통제 지침</h2>
+
+                <ol class="protocol-list">
+                    <li>본 기록보존소에 대한 접근을 금지합니다.</li>
+                    <li>기록의 외부 반출 및 복제를 금지합니다.</li>
+                    <li>등록되지 않은 문서번호를 조회하지 마십시오.</li>
+                    <li>열람 전후의 기록 내용이 일치하지 않는 경우, 재확인을 금지합니다.</li>
+                    <li>제6항은 존재하지 않습니다.</li>
+                </ol>
+
+            </section>
+
+            <!-- 시스템 로그 -->
+
+            <section id="logs" class="panel">
+
+                <div class="section-label">ENIKK SYSTEM LOG</div>
+
+                <h2>시스템 로그</h2>
+
+                <div class="log-box">
+                    <p>[OK] ARCHIVE INTEGRITY VERIFIED</p>
+                    <p>[OK] AUTHORIZED USERS : 000</p>
+                    <p>[ERR] UNREGISTERED SESSION DETECTED</p>
+                    <p>[ERR] ACCESS CONTROL FAILED</p>
+                    <p class="danger">[ERR] TERMINATION REQUEST REJECTED</p>
+                    <p class="danger">[UNKNOWN] SESSION OWNER : NULL</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- 하단 시스템 정보 -->
+
+    <footer class="system-footer">
+
+        <p>ARK CENTRAL ADMINISTRATION</p>
+        <p>ENIKK INTERNAL SECURITY PROTOCOL</p>
+        <p class="danger">THIS ARCHIVE DOES NOT EXIST.</p>
+
+        <a href="index.html">접속 종료</a>
+
+        <small class="disclaimer">
+            승리의 여신: 니케 비공식 팬 창작물
+        </small>
+
+    </footer>
+
+
+    <!-- 기밀문서 열람 화면 -->
+
+    <dialog id="recordDialog"
+            class="record-dialog"
+            aria-labelledby="documentTitle">
+
+        <div class="document-header">
+
+            <div>
+                <div class="section-label">
+                    NULL ARCHIVE
+                </div>
+
+                <div id="documentCode"
+                     class="document-code">
+                </div>
+            </div>
+
+            <button id="closeRecordTop"
+                    class="document-close"
+                    type="button"
+                    aria-label="문서 닫기">
+                ×
+            </button>
+
+        </div>
+
+        <div class="document-content">
+
+            <div class="document-warning">
+                ■ 미인가 문서 열람 감지
+            </div>
+
+            <h2 id="documentTitle"></h2>
+
+            <div id="documentMeta"
+                 class="document-meta">
+            </div>
+
+            <div id="documentBody"
+                 class="document-body">
+            </div>
+
+            <div id="documentClosing"
+                 class="document-closing">
+            </div>
+
+            <button id="closeRecord"
+                    class="record-button"
+                    type="button">
+                문서 열람 종료
+            </button>
+
+            <div class="document-footer">
+                ENIKK INTERNAL SECURITY SYSTEM
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <script src="records.js"></script>
+    <script src="archive.js"></script>
+
+</body>
+</html>
+

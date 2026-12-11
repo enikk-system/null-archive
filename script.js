@@ -34,6 +34,7 @@ function finish(nextStage) {
   terminal.dataset.phase = String(stage);
   phaseLabel.textContent = `0${stage} / 03`;
   retry.disabled = false;
+  window.NULL_INTERFACE?.finishEntry(nextStage);
 }
 log('[OK] SECURITY MODULE LOADED');
 log('[ERR] NODE REGISTRY / NO MATCH', true);
@@ -47,8 +48,14 @@ try {
   }
 } catch (error) { /* 저장소가 차단된 환경에서도 계속 진행 */ }
 retry.addEventListener('click', () => {
-  if (stage === 3) { window.location.href = 'archive.html'; return; }
+  if (stage === 3) {
+    retry.disabled = true;
+    if (window.NULL_INTERFACE) window.NULL_INTERFACE.transfer('archive.html');
+    else window.location.href = 'archive.html';
+    return;
+  }
   retry.disabled = true;
+  window.NULL_INTERFACE?.startEntry(stage);
   if (stage === 0) {
     buttonText.textContent = '접속 정보 검증 중...';
     statusText.textContent = '접속자의 식별 정보를 검증합니다.';
@@ -82,6 +89,7 @@ retry.addEventListener('click', () => {
       updateScreen('503','■ SECURITY CONTROL FAILURE','요청 차단에 실패하였습니다.','비인가 세션의 복구를 중단할 수 없습니다.','ENIKK SECURITY : FAILED','비인가 요청 처리 중...');
       log('[ERR] OVERRIDE REJECTED',true);
       controlState.textContent = 'FAILED';
+      window.NULL_INTERFACE?.entryFailure();
     },1200);
     setTimeout(() => {
       updateScreen('000','■ UNAUTHORIZED SESSION RESTORED','접근 통제에 실패하였습니다.','등록되지 않은 기록보존소로의 연결이 확인되었습니다.','ENIKK 접근 통제 권한 : 상실','기록보존소 연결');

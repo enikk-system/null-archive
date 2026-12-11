@@ -47,7 +47,7 @@
   if (footer) {
     const settings = el('div', null, 'anomaly-settings');
     const b = button('', toggle); controls.push(b);
-    settings.append(b, el('small', '시간 기반 연출은 선택 사항입니다. 음향은 재생 버튼을 누를 때만 작동합니다.', 'anomaly-caption'));
+    settings.append(b, el('small', '시간 기반 연출은 선택 사항입니다. 음향은 단말기 음소거 설정으로 제어합니다.', 'anomaly-caption'));
     footer.append(settings);
   }
   updateControls();
@@ -79,30 +79,8 @@
     entryTrace();
     window.addEventListener('pageshow', () => { state = load(); updateControls(); entryTrace(); });
   }
-  // Explicitly requested signal playback. No microphone, network or automatic sound.
-  let audio = null, audioTimer = null, playingButton = null;
-  function stopAudio() {
-    clearTimeout(audioTimer); audioTimer = null;
-    if (audio) { const old = audio; audio = null; old.close().catch(() => {}); }
-    if (playingButton) { playingButton.textContent = '손상 신호 재생'; playingButton = null; }
-  }
-  async function playSignal(b) {
-    if (audio) { stopAudio(); return; }
-    const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) { b.textContent = '이 브라우저에서 재생 불가'; return; }
-    try {
-      const ctx = new Audio(); audio = ctx; playingButton = b; b.textContent = '신호 재생 중지';
-      await ctx.resume(); if (audio !== ctx) return;
-      const start = ctx.currentTime + .04;
-      [[0, 420, .19], [.36, 310, .16], [.75, 420, .23]].forEach(([offset, freq, duration]) => {
-        const o = ctx.createOscillator(), g = ctx.createGain(), t = start + offset;
-        o.type = 'sine'; o.frequency.value = freq; g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(.035, t+.04); g.gain.linearRampToValueAtTime(0, t+duration);
-        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+duration+.01);
-      });
-      audioTimer = setTimeout(stopAudio, 1300);
-    } catch (_) { stopAudio(); b.textContent = '신호 재생 불가'; }
-  }
+  // Sound is centralized; no separate signal playback buttons.
+  function stopAudio() { window.NULL_INTERFACE?.stopAnomaly(); }
   window.addEventListener('pagehide', stopAudio);
   if (!dialog) return;
   const body = document.getElementById('documentBody');
@@ -152,9 +130,7 @@
     restore = () => { if (target.isConnected) { target.replaceChildren(...original); target.className = oldClass; } };
   }
   function addSignal(panel) {
-    const controls = el('div', null, 'anomaly-actions');
-    const b = button('손상 신호 재생', () => playSignal(b));
-    controls.append(b, el('small', '합성 신호 · 약 1초 · 선택 재생', 'anomaly-caption')); panel.append(controls);
+    panel.append(el('small', 'SIGNAL / CORRUPTED · 수신 완료', 'anomaly-caption'));
   }
   function fire(id) {
     if (!dialog.open || state.paused || state.seen[id]) return;
@@ -174,6 +150,7 @@
       const recover = button('잔류 버퍼 확인', () => {
         if (restore) { restore(); restore = null; }
         recover.disabled = true; recover.textContent = '잔류 버퍼 복원 완료';
+        window.NULL_INTERFACE?.play('recover');
         panel.append(el('p', (state.seen['Ø-001'] || (read(BASE)?.reads?.['Ø-001'] || 0) > 0) ? '잔류 데이터 / 출처 Ø-001 : 해당 진술자의 귀환 기록은 존재하지 않는다.' : '잔류 데이터 / 출처 미확정 : 해당 기록은 소거 절차 이전에 작성되지 않았습니다.', 'anomaly-cross'));
       });
       panel.append(recover); addSignal(panel);
@@ -194,6 +171,7 @@
       state.ending = true;
     }
     state.seen[id] = true; save(); updateLogs();
+    window.NULL_INTERFACE?.anomaly(id);
   }
   function begin() {
     clearEffect(); activeId = '';

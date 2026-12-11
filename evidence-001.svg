@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+<title id="title">Gate sensor output</title><desc id="desc">Five registered returns and one unverified return.</desc>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1f2b32" stroke-width="1"/></pattern></defs>
+<rect width="640" height="360" fill="#0b1014"/><rect x="14" y="14" width="612" height="332" fill="url(#grid)" stroke="#46535d"/>
+<g font-family="monospace" fill="#b9c8d2"><text x="28" y="37" font-size="13">ARK / RETURN GATE SENSOR</text><text x="612" y="37" text-anchor="end" font-size="12">ATT-001-A</text><text x="28" y="57" font-size="11" fill="#8b9ca7">FRAME 000184 / RECONSTRUCTED SCHEMATIC</text></g>
+<g fill="none" stroke="#60747f" stroke-width="1.5"><path d="M65 82H575V278H65Z M65 180H575 M320 82V278" stroke-dasharray="5 5"/><path d="M92 110H548V250H92Z"/><path d="M92 180H548" stroke="#3d515b"/></g>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#bed1da" stroke="#bed1da" stroke-width="1.5">
+<g transform="translate(130 145)"><circle r="17" fill="#14232a"/><path d="M-23 0H23M0-23V23" opacity=".5"/><text y="38" stroke="none">01</text></g>
+<g transform="translate(225 145)"><circle r="17" fill="#14232a"/><path d="M-23 0H23M0-23V23" opacity=".5"/><text y="38" stroke="none">02</text></g>
+<g transform="translate(320 145)"><circle r="17" fill="#14232a"/><path d="M-23 0H23M0-23V23" opacity=".5"/><text y="38" stroke="none">03</text></g>
+<g transform="translate(415 145)"><circle r="17" fill="#14232a"/><path d="M-23 0H23M0-23V23" opacity=".5"/><text y="38" stroke="none">04</text></g>
+<g transform="translate(510 145)"><circle r="17" fill="#14232a"/><path d="M-23 0H23M0-23V23" opacity=".5"/><text y="38" stroke="none">05</text></g>
+</g><g transform="translate(320 223)" stroke="#d27575" fill="none" stroke-width="2"><rect x="-18" y="-18" width="36" height="36" stroke-dasharray="4 3"/><path d="M-8-8L8 8M8-8L-8 8"/><text x="28" y="4" stroke="none" fill="#e3a1a1" font-family="monospace" font-size="12">NO MATCH</text></g>
+<g font-family="monospace" font-size="12"><text x="28" y="307" fill="#b9c8d2">REGISTERED : 05</text><text x="28" y="327" fill="#e3a1a1">DETECTED   : 06</text><text x="612" y="327" text-anchor="end" fill="#8b9ca7">ORIGINAL VIDEO / EXPUNGED</text></g></svg>

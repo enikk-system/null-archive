@@ -10,8 +10,9 @@
   <link rel="stylesheet" href="interface.css">
   <link rel="stylesheet" href="detail.css">
 <link rel="stylesheet" href="access.css">
+<link rel="stylesheet" href="console.css">
 </head>
-<body>
+<body class="console-index">
   <main class="terminal" id="terminal" data-phase="0">
     <header class="masthead">
       <div class="brand">
@@ -44,11 +45,11 @@
       <aside class="diagnostics" aria-label="시스템 진단">
         <div class="panel-label"><span>02 / SYSTEM DIAGNOSTICS</span><span>ENIKK</span></div>
         <dl class="metrics"><div><dt>관리 주체</dt><dd>ENIKK</dd></div><div><dt>시설 등록</dt><dd>NOT FOUND</dd></div><div><dt>열람 인가</dt><dd>000</dd></div><div><dt>접근 통제</dt><dd id="controlState">ACTIVE</dd></div></dl>
-        <div class="log-label">EVENT BUFFER <span>LOCAL SESSION</span></div>
+        <figure class="ops-map entry-map"><img src="ark-network.svg" alt="격리된 기록 노드 연결 도식" width="640" height="320"><figcaption>NODE REGISTRY / 미등록 연결 경로</figcaption></figure><div class="log-label">EVENT BUFFER <span>LOCAL SESSION</span></div>
         <ol id="eventLog" class="event-log" role="log" aria-live="off"></ol>
       </aside>
     </div>
-    <footer class="system-footer"><div class="footer-line"><span>ARK / SECURITY PROTOCOL</span><span>BUILD 02.014.6</span></div><p class="final-notice">THIS ARCHIVE DOES NOT EXIST.</p><small>SHIFT UP의 승리의 여신: 니케 비공식 팬 창작물 · 화면의 경고 및 시스템 기록은 허구의 연출입니다.</small></footer>
+    <footer class="system-footer"><div class="footer-line"><span>ARK / SECURITY PROTOCOL</span><span>BUILD 02.016.2</span></div><p class="final-notice">THIS ARCHIVE DOES NOT EXIST.</p><small>SHIFT UP의 승리의 여신: 니케 비공식 팬 창작물 · 화면의 경고 및 시스템 기록은 허구의 연출입니다.</small></footer>
   </main>
   <script src="interface.js"></script>
   <script src="script.js"></script>

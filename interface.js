@@ -27,7 +27,7 @@
   function make(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
   function syncMute(){
     for(const b of controls){b.textContent=muted?'음향 OFF':'음향 ON';b.setAttribute('aria-label',muted?'음향 켜기':'음소거');b.setAttribute('aria-pressed',String(muted));b.classList.toggle('is-muted',muted);}
-    if(master && context) {const t=context.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(muted||document.hidden?0:.22,t);}
+    if(master && context) {const t=context.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(muted||document.hidden?0:.60,t);}
   }
   function initialize(){
     if(!Audio || muted) return null;

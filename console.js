@@ -1,4 +1,4 @@
-/* NULL ARCHIVE / 02.016.2 — view state and fictional revocation only. */
+/* NULL ARCHIVE / 02.016.3 — view state and fictional revocation only. */
 (()=>{'use strict';
 const BASE='null-archive-progress-v1',AN='null-archive-anomaly-v1',ARG='null-archive-arg-v1',KEY='null-archive-revocation-v1';
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{};}catch(_){return {};}};
@@ -10,7 +10,7 @@ const field=label=>[...document.querySelectorAll('#documentMeta .metadata-row')]
 const readCount=id=>Number(base().reads?.[id])||0;
 const observed=id=>Boolean(read(AN).seen?.[id]||read(ARG).observed?.[id]);
 const ids=Array.from({length:12},(_,i)=>'Ø-'+String(i+1).padStart(3,'0')).concat('Ø-000');
-const descriptions={ 'Ø-001':'귀환 개체 수 및 식별 기록 불일치','Ø-002':'기억 소거 이후 잔류 기억 관측','Ø-003':'접속 세션과 등록 식별자 대조 실패','Ø-004':'작전 편성표의 지휘관 배정 오류','Ø-005':'미등록 정차 위치에 대한 시설 조사','Ø-006':'종료된 교신의 비인가 수신','Ø-007':'송출 이력이 없는 방송 기록','Ø-008':'제조 원본이 없는 개체의 정비 이력','Ø-009':'방주 인구 집계 결과의 불일치','Ø-010':'환경 출력 및 촬영 기록 불일치','Ø-011':'동일 인증 주체의 상충 명령','Ø-012':'미등록 시설의 교대 근무 명부','Ø-000':'말소 처리된 기록의 원본 확인 불가'};
+const descriptions={"Ø-001": "마리안 사건 이후 별도 귀환 검문 절차가 시행되었다는 별도 기록.", "Ø-002": "NIMPH 문제와 기억 소거 이후의 별도 연구 사고.", "Ø-003": "에닉의 과거 거래 기록에 접근한 감사 세션에 대한 후속 기록.", "Ø-004": "방주 봉쇄 직후 남은 구조 작전 편성표.", "Ø-005": "지상에서 발견된 설비를 조사한 방주 시설반의 후속 사고.", "Ø-006": "방주 진입이 거부된 시기의 별도 구조 교신 보존본.", "Ø-007": "침공 당시 대피 방송을 보존하던 방송국의 잔류 신호.", "Ø-008": "옛 연구시설의 자료가 발굴된 뒤 생긴 제조 이력 사고.", "Ø-009": "두 차례의 대피 명부 대조에서 확인된 인구 오류.", "Ø-010": "방주가 지상으로 나아가는 시기의 환경 출력 점검 기록.", "Ø-011": "에닉의 판단 체계를 사후 검토하던 보안반의 사고 기록.", "Ø-012": "방주 폐쇄 시기와 지상 이동 이후 자료가 섞여 발견된 인계 지침.", "Ø-000": "말소 처리된 기록의 원본 확인 불가"};
 const risks={I:'잔류',II:'국소',III:'전파',IV:'치명','Ø':'정의 불가'};
 const bar=make('div','ops-index-bar'), counter=make('div','ops-counter'), filters=make('div','ops-filters');filters.setAttribute('role','group');filters.setAttribute('aria-label','기록 목록 열람 상태 필터');bar.append(counter,filters);const search=records.querySelector('.archive-search');(search||records.querySelector('.section-intro')).after(bar);
 let filter='all';const labels={all:'전체',unread:'미열람',read:'열람 이력',observed:'이상현상',revoked:'강제 종료'};
@@ -31,10 +31,10 @@ const cuts={'Ø-006':'종료된 교신에 대한 연속 열람을 불허합니�
 let active='',timer=null,elapsed=0,last=0,notice=null,phase=0;
 function stop(){clearInterval(timer);timer=null;notice?.remove();notice=null;dialog.classList.remove('ops-revoking');phase=0;active='';}
 function start(){stop();if(!dialog.open)return;const id=field('문서 식별번호');active=id;schedule();if(!cuts[id]||revoked[id]||read(AN).paused||field('보존 상태')==='말소')return;elapsed=0;last=performance.now();timer=setInterval(()=>{const now=performance.now(),dt=Math.min(now-last,300);last=now;if(!dialog.open||active!==id||read(AN).paused){stop();return;}if(document.hidden)return;elapsed+=dt;
-// Do not close before the existing ARG observation has actually been recorded.
-if(!phase&&elapsed>=14000&&observed(id)){phase=1;elapsed=0;dialog.classList.add('ops-revoking');notice=make('aside','ops-cut-notice');notice.setAttribute('role','status');notice.append(make('div','ops-cut-code','ENIKK / NULL-E009 / ACCESS REVOKED'),make('strong','','열람 인가 회수'),make('p','',cuts[id]),make('div','ops-cut-count','문서 종료까지 3초'));const header=dialog.querySelector('.document-header');notice.style.top=header.offsetHeight+'px';header.after(notice);window.NULL_INTERFACE?.play('deny');}
-else if(phase){const label=notice?.querySelector('.ops-cut-count');if(label){const t=`문서 종료까지 ${Math.max(0,Math.ceil((3000-elapsed)/1000))}초`;if(label.textContent!==t)label.textContent=t;}if(elapsed>=3000){revoked[id]=true;persist();stop();dialog.close();report.hidden=false;report.textContent=`ENIKK / ${id} 열람 인가가 회수되어 문서가 종료되었습니다. 원본은 보존되어 있습니다. 재열람 요청이 가능합니다.`;refresh();}}
-},200);}
+// First access is revoked before the ARG observation; the next access allows the observation.
+if(!phase&&elapsed>=2400){phase=1;elapsed=0;dialog.classList.add('ops-revoking');notice=make('aside','ops-cut-notice');notice.setAttribute('role','alert');notice.append(make('div','ops-cut-code','ENIKK / NULL-E009 / ACCESS REVOKED'),make('div','ops-cut-symbol','!'),make('strong','','접근 불허'),make('div','ops-cut-sub','열람 권한이 회수되었습니다'),make('p','',cuts[id]),make('div','ops-cut-count','문서 종료까지 2초'));const header=dialog.querySelector('.document-header');dialog.append(notice);window.NULL_INTERFACE?.play('revocation');}
+else if(phase){const label=notice?.querySelector('.ops-cut-count');if(label){const t=`문서 종료까지 ${Math.max(0,Math.ceil((2000-elapsed)/1000))}초`;if(label.textContent!==t)label.textContent=t;}if(elapsed>=2000){revoked[id]=true;persist();stop();dialog.close();report.hidden=false;report.textContent=`ENIKK / ${id} 열람 인가가 회수되어 문서가 종료되었습니다. 원본은 보존되어 있습니다. 잔류 기록의 재열람 요청이 가능합니다. 미관측 상태라면 재열람 후 관측을 완료하십시오.`;refresh();}}
+},100);}
 new MutationObserver(()=>{if(dialog.open)start();else{stop();schedule();}}).observe(dialog,{attributes:true,attributeFilter:['open']});
 document.addEventListener('null:pause',e=>{if(e.detail)stop();else if(dialog.open)start();});
 document.addEventListener('null:reset',()=>{stop();revoked={};persist();log?.querySelectorAll('.ops-revocation-log').forEach(p=>p.remove());report.hidden=true;filter='all';refresh();});

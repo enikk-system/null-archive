@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "build": "02.016.9.2-B",
+  "fictional_roster": true,
+  "visibility": "unlinked public static assets; not access-controlled",
+  "entries": [
+    {
+      "id": "soldier-eg",
+      "name": "솔져 E.G.",
+      "manufacturer": "엘리시온",
+      "file": "identity-mp-soldier-eg.webp",
+      "source": "Mass-Produced ELYSION Soldier E.G.(1).webp",
+      "method": "ai-reference-portrait",
+      "original_crop_fallback": "identity-mp-soldier-eg-original.webp",
+      "usage": [
+        "DP-0001"
+      ],
+      "eye_redaction": "black-bar"
+    },
+    {
+      "id": "soldier-fa",
+      "name": "솔져 F.A.",
+      "manufacturer": "엘리시온",
+      "file": "identity-mp-soldier-fa.webp",
+      "source": "Mass-Produced ELYSION Soldier F.A.(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "soldier-ow",
+      "name": "솔져 O.W.",
+      "manufacturer": "엘리시온",
+      "file": "identity-mp-soldier-ow.webp",
+      "source": "Mass-Produced ELYSION Soldier O.W.(1).webp",
+      "method": "ai-reference-portrait",
+      "original_crop_fallback": "identity-mp-soldier-ow-original.webp",
+      "usage": [
+        "DP-0001"
+      ],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "product-08",
+      "name": "프로덕트 08",
+      "manufacturer": "미실리스",
+      "file": "identity-mp-product-08.webp",
+      "source": "Mass-Produced MISSILIS INDUSTRY Product 08(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [
+        "DP-0008",
+        "DP-0009"
+      ],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "product-12",
+      "name": "프로덕트 12",
+      "manufacturer": "미실리스",
+      "file": "identity-mp-product-12.webp",
+      "source": "Mass-Produced MISSILIS INDUSTRY Product 12(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "product-12-c1002",
+      "name": "프로덕트 12 / C-1002",
+      "manufacturer": "미실리스",
+      "file": "identity-mp-product-12-c1002.webp",
+      "source": "Mass-Produced MISSILIS INDUSTRY Product 12 (C-1002)(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "product-12-b0006",
+      "name": "프로덕트 12 / B-0006",
+      "manufacturer": "미실리스",
+      "file": "identity-mp-product-12-b0006.webp",
+      "source": "Mass-Produced MISSILIS INDUSTRY Product 12 (B-0006)(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "product-12-6000d",
+      "name": "프로덕트 12 / 6000_D",
+      "manufacturer": "미실리스",
+      "file": "identity-mp-product-12-6000d.webp",
+      "source": "Mass-Produced MISSILIS INDUSTRY Product 12 (6000_D)(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "product-23",
+      "name": "프로덕트 23",
+      "manufacturer": "미실리스",
+      "file": "identity-mp-product-23.webp",
+      "source": "Mass-Produced MISSILIS INDUSTRY Product 23(1).webp",
+      "method": "ai-reference-portrait",
+      "original_crop_fallback": "identity-mp-product-23-original.webp",
+      "usage": [
+        "DP-0001"
+      ],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "idoll-sun",
+      "name": "아이돌 썬",
+      "manufacturer": "테트라",
+      "file": "identity-mp-idoll-sun.webp",
+      "source": "Mass-Produced TETRA LINE iDoll Sun(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "idoll-ocean",
+      "name": "아이돌 오션",
+      "manufacturer": "테트라",
+      "file": "identity-mp-idoll-ocean.webp",
+      "source": "Mass-Produced TETRA LINE iDoll Ocean(1).webp",
+      "method": "ai-reference-portrait",
+      "original_crop_fallback": "identity-mp-idoll-ocean-original.webp",
+      "usage": [
+        "DP-0001"
+      ],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "idoll-flower",
+      "name": "아이돌 플라워",
+      "manufacturer": "테트라",
+      "file": "identity-mp-idoll-flower.webp",
+      "source": "Mass-Produced TETRA LINE iDoll Flower(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "nikke-white",
+      "name": "화이트 / 01",
+      "manufacturer": null,
+      "file": "identity-mp-nikke-white.webp",
+      "source": "Mass-Produced Nikke White(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "nikke-red",
+      "name": "레드 / 02",
+      "manufacturer": null,
+      "file": "identity-mp-nikke-red.webp",
+      "source": "Mass-Produced Nikke Red(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "nikke-blue",
+      "name": "블루 / 03",
+      "manufacturer": null,
+      "file": "identity-mp-nikke-blue.webp",
+      "source": "Mass-Produced Nikke Blue(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "nikke-green",
+      "name": "그린 / 04",
+      "manufacturer": null,
+      "file": "identity-mp-nikke-green.webp",
+      "source": "Mass-Produced Nikke Green(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "nikke-purple",
+      "name": "퍼플 / 05",
+      "manufacturer": null,
+      "file": "identity-mp-nikke-purple.webp",
+      "source": "Mass-Produced Nikke Purple(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "nikke-orange",
+      "name": "오렌지 / 06",
+      "manufacturer": null,
+      "file": "identity-mp-nikke-orange.webp",
+      "source": "Mass-Produced Nikke Orange(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    },
+    {
+      "id": "melee",
+      "name": "근접전 양산형",
+      "manufacturer": null,
+      "file": "identity-mp-melee.webp",
+      "source": "Mass-Produced Melee Nikke(1).webp",
+      "method": "original-crop",
+      "original_crop_fallback": null,
+      "usage": [],
+      "eye_redaction": "original-visor-or-hair-preserved"
+    }
+  ]
+}

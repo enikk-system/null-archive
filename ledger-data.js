@@ -3,31 +3,31 @@ window.NULL_LEDGER = [
     "id": "DP-0001",
     "ref": "Ø-006",
     "date": "밀봉 +000일 23:48",
-    "subject": "외부 수색조 N-06 / 양산형 니케 4기",
+    "subject": "외부 수색조 N-06 / 혼성 양산형 니케 4기",
     "kind": "의도적 희생",
     "authority": "ENIKK / 봉쇄 유지",
     "outcome": "구조 요청 반려",
-    "note": "개방 대기 안내가 송신되었다. 실제 개방 일정은 없었다. 생존 여부 미확인.",
+    "note": "개방 대기 안내가 송신되었다. 실제 개방 일정은 없었다. 생존 여부 미확인. 제조사별 개체 등록 정보는 수색조 인계 명부에 따른다.",
     "people": [
       {
-        "label": "양산형 니케 N-06-01",
-        "src": "identity-nikke-white.webp",
-        "note": "등록 형식 참조"
+        "label": "N-06-01 / 솔져 E.G.",
+        "src": "identity-mp-soldier-eg.webp",
+        "note": "엘리시온 / 등록 형식 참조"
       },
       {
-        "label": "양산형 니케 N-06-02",
-        "src": "identity-nikke-red.webp",
-        "note": "등록 형식 참조"
+        "label": "N-06-02 / 프로덕트 23",
+        "src": "identity-mp-product-23.webp",
+        "note": "미실리스 / 등록 형식 참조"
       },
       {
-        "label": "양산형 니케 N-06-03",
-        "src": "identity-nikke-purple.webp",
-        "note": "등록 형식 참조"
+        "label": "N-06-03 / 아이돌 오션",
+        "src": "identity-mp-idoll-ocean.webp",
+        "note": "테트라 / 등록 형식 참조"
       },
       {
-        "label": "양산형 니케 N-06-04",
-        "src": "identity-nikke-blue.webp",
-        "note": "등록 형식 참조"
+        "label": "N-06-04 / 솔져 O.W.",
+        "src": "identity-mp-soldier-ow.webp",
+        "note": "엘리시온 / 등록 형식 참조"
       }
     ],
     "totalUnknown": false
@@ -202,8 +202,8 @@ window.NULL_LEDGER = [
     "people": [
       {
         "label": "양산형 니케 C-21",
-        "src": "identity-product08.webp",
-        "note": "등록 형식 참조"
+        "src": "identity-mp-product-08.webp",
+        "note": "미실리스 / 프로덕트 08 등록 형식 참조"
       }
     ],
     "totalUnknown": false
@@ -220,8 +220,8 @@ window.NULL_LEDGER = [
     "people": [
       {
         "label": "양산형 니케 C-21",
-        "src": "identity-product08.webp",
-        "note": "등록 형식 참조"
+        "src": "identity-mp-product-08.webp",
+        "note": "미실리스 / 프로덕트 08 등록 형식 참조"
       }
     ],
     "totalUnknown": false

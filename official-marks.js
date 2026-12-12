@@ -1,31 +1,13 @@
-/* 원본 사용 허가를 확보한 경우에만 아래 경로를 설정하십시오. 기본값은 조직명 텍스트입니다. 자체 제작 조직 마크 없음. */
-(() => {
-  'use strict';
-  const marks = { enikk: '', mmr: '', missilis: '', tetra: '', vtc: '', deep: '' }; // 예: enikk: 'enikk-original.png'
-  const names={enikk:'ENIKK',mmr:'M.M.R.',missilis:'MISSILIS INDUSTRY',tetra:'TETRA LINE',vtc:'V.T.C.',deep:'D.E.E.P.'};
-  const affiliations={'Ø-002':['mmr'],'Ø-005':['vtc','deep'],'Ø-007':['tetra'],'Ø-008':['missilis','mmr'],'Ø-011':['deep']};
-  function insert(host,key) {
-    const path=marks[key];
-    if (!path || !/^[\w.-]+\.(?:png|webp|svg|jpg)$/i.test(path)) return;
-    const img=document.createElement('img');img.className='official-mark';img.alt=names[key]+' 공식 원본 마크';img.hidden=true;
-    img.addEventListener('load',()=>{img.hidden=false;},{once:true});img.addEventListener('error',()=>img.remove(),{once:true});host.prepend(img);img.src=path;
-  }
-  for(const host of document.querySelectorAll('[data-official-mark]')) insert(host,host.dataset.officialMark);
-  const dialog=document.getElementById('recordDialog'), meta=document.getElementById('documentMeta');
-  if(dialog&&meta){
-    const update=()=>{
-      dialog.querySelectorAll('.official-mark-row').forEach(n=>n.remove());
-      if(!dialog.open)return;
-      const value=label=>[...meta.querySelectorAll('.metadata-row')].find(n=>n.querySelector('.metadata-label')?.textContent.trim()===label)?.querySelector('.metadata-value')?.textContent.trim();
-      if(value('보존 상태')==='말소')return;
-      const keys=affiliations[value('문서 식별번호')]||[];
-      if(!keys.length)return;
-      const row=document.createElement('div');row.className='official-mark-row';
-      const title=document.createElement('span');title.textContent='관련 조직 / ASSOCIATED ENTITIES';row.append(title);
-      for(const key of keys){const unit=document.createElement('div');unit.className='official-mark-unit';const label=document.createElement('span');label.textContent=names[key];unit.append(label);insert(unit,key);row.append(unit);}
-      meta.after(row);
-    };
-    new MutationObserver(update).observe(dialog,{attributes:true,attributeFilter:['open']});
-    if(dialog.open)update();
-  }
+/* NULL ARCHIVE / 02.016.9 / supplied reference imagery */
+(()=>{'use strict';
+const marks={central:'logo-central.png',elysion:'logo-elysion.png',missilis:'logo-missilis.png',tetra:'logo-tetra.png',mmr:'logo-mmr.png',vtc:'logo-vtc.png'};
+const names={central:'중앙정부',elysion:'ELYSION',missilis:'MISSILIS INDUSTRY',tetra:'TETRA LINE',mmr:'M.M.R.',vtc:'V.T.C.'};
+const aff={'Ø-001':['central'],'Ø-002':['mmr','missilis'],'Ø-003':['central'],'Ø-004':['central'],'Ø-005':['vtc'],'Ø-006':['central'],'Ø-007':['tetra'],'Ø-008':['missilis','mmr'],'Ø-009':['central'],'Ø-010':['central'],'Ø-011':['vtc','central'],'Ø-012':['central'],'Ø-000':['central']};
+const refs={'Ø-001':[['original-marian.webp','마리안 / 최초 침식 사건 관련 개체']],'Ø-003':[['original-marian.webp','마리안 / 침식 거래 감사 관련 개체']],'Ø-005':[['original-deep.webp','D.E.E.P. / V.T.C. 소속 기술 특화형 니케']],'Ø-011':[['original-deep.webp','D.E.E.P. / 기술 계통 권한 회수 대상 형식']]};
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
+function mark(key){const unit=el('div','official-mark-unit mark-'+key);const img=el('img','official-mark');img.src=marks[key];img.alt=names[key];img.addEventListener('error',()=>img.remove(),{once:true});unit.append(img,el('span','',names[key]));return unit;}
+for(const host of document.querySelectorAll('[data-official-mark="enikk"]')){const img=el('img','enikk-header-art');img.src='original-enikk.webp';img.alt='ENIKK';img.addEventListener('error',()=>img.remove(),{once:true});host.prepend(img);}
+for(const host of document.querySelectorAll('[data-official-mark="central"]'))host.prepend(mark('central'));
+const dialog=document.getElementById('recordDialog'),meta=document.getElementById('documentMeta');
+if(dialog&&meta){function update(){dialog.querySelectorAll('.official-mark-row,.official-reference-row').forEach(n=>n.remove());if(!dialog.open)return;const value=label=>[...meta.querySelectorAll('.metadata-row')].find(n=>n.querySelector('.metadata-label')?.textContent.trim()===label)?.querySelector('.metadata-value')?.textContent.trim();if(value('보존 상태')==='말소'||document.getElementById('documentBody')?.querySelector(':scope > h3')?.textContent==='기록 복구 실패')return;const id=value('문서 식별번호'),keys=aff[id]||[];if(keys.length){const row=el('div','official-mark-row');row.append(el('span','','관련 기관 / ASSOCIATED ENTITIES'));keys.forEach(k=>row.append(mark(k)));meta.after(row);}if(refs[id]){const row=el('section','official-reference-row');row.append(el('h3','','관계 개체 / ENTITY REFERENCE'));for(const [src,label] of refs[id]){const fig=el('figure','official-reference-figure'),img=el('img');img.src=src;img.alt=label;img.loading='lazy';img.addEventListener('error',()=>img.remove(),{once:true});fig.append(img,el('figcaption','',label));row.append(fig);}const anchor=dialog.querySelector('.official-mark-row')||meta;anchor.after(row);}}new MutationObserver(update).observe(dialog,{attributes:true,attributeFilter:['open']});if(dialog.open)update();}
 })();

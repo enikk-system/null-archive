@@ -12,9 +12,10 @@
 <link rel="stylesheet" href="access.css">
 <link rel="stylesheet" href="console.css">
 <link rel="stylesheet" href="visual.css?v=1691">
+  <link rel="stylesheet" href="entry-security.css?v=1692-entry1">
 </head>
 <body class="console-index">
-  <main class="terminal" id="terminal" data-phase="0">
+  <main class="terminal" id="terminal" data-phase="0" data-threat="denied">
     <header class="masthead">
       <div class="brand" data-official-mark="enikk">
         
@@ -26,27 +27,27 @@
     <div class="workspace">
       <section class="access-panel" aria-labelledby="status">
         <div class="panel-label"><span>01 / ACCESS CONTROL</span><span id="phaseLabel">00 / 03</span></div>
-        <div class="warning">■ UNAUTHORIZED ACCESS DETECTED</div>
+        <div class="entry-hazard" aria-hidden="true"></div>
+        <div class="entry-alert-head"><span class="entry-alert-icon" aria-hidden="true">!</span><div><div class="entry-alert-kicker">ENIKK / SECURITY DIRECTIVE Ø</div><div class="warning">UNAUTHORIZED ACCESS DETECTED</div></div></div>
         <div class="result" aria-live="polite" aria-atomic="true">
           <div class="error-code">403</div>
-          <h2 id="status">접근을 불허합니다.</h2>
-          <p id="message">요청한 기록보존소는 등록되어 있지 않습니다.</p>
-          <p id="visitor">인가된 열람자 : 0명</p>
+          <h2 id="status">비인가 접근 감지</h2>
+          <p id="message">해당 기록은 모든 열람 권한으로부터 격리되어 있습니다. 즉시 접속을 종료하십시오.</p>
+          <p id="visitor">현재 세션 : 강제 차단 대상</p>
         </div>
-        <button id="retry" type="button"><span id="buttonText">접속 재시도</span><span aria-hidden="true">↗</span></button>
-        <p class="panel-note">인가되지 않은 연결에 대한 접근 통제 절차가 적용됩니다.</p>
+        <div class="entry-signal" aria-hidden="true"><span class="entry-signal-indicator"></span><span id="entrySignal">SECURITY LOCK / ACTIVE</span><span class="entry-signal-bars"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <button id="retry" type="button"><span id="buttonText">제한 무시하고 재접속</span><span aria-hidden="true">↗</span></button>
+        <p class="panel-note">제0호 통제 명령에 따라 추가 접근을 금지합니다.</p>
       </section>
       <aside class="diagnostics" aria-label="시스템 진단">
-        <div class="panel-label"><span>02 / SYSTEM DIAGNOSTICS</span><span>ENIKK</span></div>
-        <dl class="metrics"><div><dt>관리 주체</dt><dd>ENIKK</dd></div><div><dt>시설 등록</dt><dd>NOT FOUND</dd></div><div><dt>열람 인가</dt><dd>000</dd></div><div><dt>접근 통제</dt><dd id="controlState">ACTIVE</dd></div></dl>
-        <figure class="ops-map entry-map"><img src="ark-network.svg" alt="격리된 기록 노드 연결 도식" width="640" height="320"><figcaption>NODE REGISTRY / 미등록 연결 경로<span class="ops-map-explain">방주 전산망의 정상 기록 계통과 달리 NULL 보존소는 등록되어 있지 않습니다. 차단된 경로에 접속 신호가 남아 있습니다.</span></figcaption></figure><div class="log-label">EVENT BUFFER <span>LOCAL SESSION</span></div>
+        <div class="panel-label"><span>02 / SYSTEM DIAGNOSTICS</span><span>EVENT BUFFER</span></div>
         <ol id="eventLog" class="event-log" role="log" aria-live="off"></ol>
       </aside>
     </div>
-    <footer class="system-footer"><div class="footer-line"><span>ARK / SECURITY PROTOCOL</span><span>BUILD 02.016.9.1</span></div><p class="final-notice">THIS ARCHIVE DOES NOT EXIST.</p><small>SHIFT UP의 승리의 여신: 니케 비공식 팬 창작물 · 화면의 경고 및 시스템 기록은 허구의 연출입니다.</small></footer>
+    <footer class="system-footer"><div class="footer-line"><span>ARK / SECURITY PROTOCOL</span><span>ENTRY BUILD 02.016.9.2-E01</span></div><p class="final-notice">THIS ARCHIVE DOES NOT EXIST.</p><small>SHIFT UP의 승리의 여신: 니케 비공식 팬 창작물 · 화면의 경고 및 시스템 기록은 허구의 연출입니다.</small></footer>
   </main>
   <script src="interface.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=1692-entry1"></script>
   <script src="horror.js"></script>
 <script src="detail.js"></script>
 <script src="access.js"></script>

@@ -1,2 +1,1 @@
-/* 02.016.7 / accessible evidence viewing */
-(()=>{'use strict';const add=()=>{for(const fig of document.querySelectorAll('.doc-evidence,.ledger-visual')){const img=fig.querySelector('img');if(!img||fig.querySelector('.evidence-open'))continue;const src=img.getAttribute('src')||'';if(!/^[\w.-]+\.(webp|png|jpg|svg)$/i.test(src))continue;const a=document.createElement('a');a.className='evidence-open';a.href=src;a.target='_blank';a.rel='noopener noreferrer';a.textContent='원본 크기로 보기 ↗';fig.append(a);}};let pending=false;const queue=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;add();});}};new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});add();})();
+/* 02.016.8 / Original-size links retired. */

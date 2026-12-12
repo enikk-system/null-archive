@@ -1,4 +1,4 @@
-// NULL ARCHIVE / 02.016.7 / expanded evidence
+// NULL ARCHIVE / 02.016.8 / evidence labels
 window.NULL_DOCUMENT_DATA = {
   "Ø-001": {
     "categories": [
@@ -122,14 +122,14 @@ window.NULL_DOCUMENT_DATA = {
         "code": "ATT-001-A",
         "src": "evidence-001.svg",
         "alt": "검문소 센서 도식. 다섯 개의 등록 표식과 하나의 미식별 표식.",
-        "caption": "귀환 검문소 인원 식별 센서 출력 / 원본 영상 말소. 도식으로 대체.",
+        "caption": "귀환 검문소 인원 식별 센서. 등록 5기, 검출 6개체.",
         "status": "PARTIAL"
       },
       {
         "code": "ATT-001-D1",
         "src": "ev-001-sheet.webp",
         "alt": "귀환 검문 교차 대조 / 출발 명부: 니케 5기 / 귀환 영상: 니케 5기 / 센서 검출: 6개체 / 추가 식별자: 인간 검문 담당자 사번 / 가족 관계 복구: 3회째 중단",
-        "caption": "검문 담당자의 출입증과 정비 접수증이 같은 개체를 가리킵니다. (기록 기반 재구성)",
+        "caption": "출입증과 정비 접수증의 개체 식별값 일치.",
         "status": "EXTRACT"
       }
     ]
@@ -255,14 +255,14 @@ window.NULL_DOCUMENT_DATA = {
         "code": "ATT-002-V1",
         "src": "ev002-reset-room.webp",
         "alt": "학생 기억 초기화실",
-        "caption": "M.M.R. 교육시설의 초기화 장비 배치 재구성. 학생 개인의 외형을 재현하지 않음.",
+        "caption": "M.M.R. 부속 고등학교 / 기억 초기화 처치실.",
         "status": "RECONSTRUCTED"
       },
       {
         "code": "ATT-002-D1",
         "src": "ev-002-sheet.webp",
         "alt": "학생 초기화 검사표 / 대상: 반복 초기화 학생 / 신원 비공개 / 초기화 완료: 3회 / 현재 학기: 4번째 입학 / 잔류 기억: 이전 학기 폐기 명부 / 검사 결과: 미발생 사건에 대한 진술 확인",
-        "caption": "초기화로 기억을 소거했으나 관측 결과는 일치하지 않습니다. (기록 기반 재구성)",
+        "caption": "학생 S-41의 초기화 이력 및 잔류 기억 검사 결과.",
         "status": "EXTRACT"
       }
     ]
@@ -373,14 +373,14 @@ window.NULL_DOCUMENT_DATA = {
         "code": "ATT-003-D1",
         "src": "ev-003-sheet.webp",
         "alt": "침식 거래 감사 / 인가 회수 / 감사 범위: 침식 거래 관련 원본 / 열람 시점: 거래 성립 이전 기록 발견 / 전사 통지: 감사 담당 명의 / 작성자 확인: 작성 사실 부인 / 편집 인가: 회수",
-        "caption": "전사 통지의 작성 기록과 감사 담당의 현재 접속 기록이 동시에 존재합니다. (기록 기반 재구성)",
+        "caption": "감사 담당 명의의 전사 통지서 및 현재 접속 기록.",
         "status": "EXTRACT"
       },
       {
         "code": "ATT-003-D2",
         "src": "ev-003-compare.webp",
         "alt": "침식 거래 / 감사 권한 흐름: 열람 기록 거래 성립 이전, 거래 원본 거래 성립 이후, 비교 결과 선후 관계 불일치",
-        "caption": "등록 순서와 열람 시점이 양립하지 않습니다.",
+        "caption": "거래 원본 등록 이전에 생성된 열람 기록.",
         "status": "EXTRACT"
       }
     ]
@@ -490,15 +490,15 @@ window.NULL_DOCUMENT_DATA = {
       {
         "code": "ATT-004-A",
         "src": "outer-rim.webp",
-        "alt": "아우터 림 주거 구역 재구성",
-        "caption": "구조 요청이 반려된 주민의 생활 구역을 재구성한 이미지. 방주의 정상 행정 구역과 달리 등록되지 않은 거주지가 존재합니다.",
+        "alt": "아우터 림 주거 구역",
+        "caption": "아우터 림 미등록 주민 거주 구역.",
         "status": "RECONSTRUCTED"
       },
       {
         "code": "ATT-004-D1",
         "src": "ev-004-sheet.webp",
         "alt": "구조 작전 인계 명부 / 구조 요청: 접수 / 민간인 등록: 확인 불가 / 인계 승인: 불허 / 지휘관 배정: 작전 종료 이후 생성 / 현장 교신: 문 앞에서 대기 중",
-        "caption": "현장 인계 기록과 행정상 작전 종료 기록을 대조하십시오. (기록 기반 재구성)",
+        "caption": "구조 요청 접수 및 현장 인계 명부.",
         "status": "EXTRACT"
       }
     ]
@@ -609,14 +609,14 @@ window.NULL_DOCUMENT_DATA = {
         "code": "ATT-005-V1",
         "src": "ev005-elevator.webp",
         "alt": "층 표시기 0 / 승강기",
-        "caption": "점검반이 발견한 미등록 층의 승강기. 시스템 개요의 CAM_00과는 별도 시점의 재구성.",
+        "caption": "시설 점검반 촬영 기록. 층 표시기 0, 정차 위치 미등록.",
         "status": "RECONSTRUCTED"
       },
       {
         "code": "ATT-005-D1",
         "src": "ev-005-sheet.webp",
         "alt": "승강기 정차 기록 / 정차 표시: 0 / 시설 도면: 해당 층 미등록 / 감시 장치: CAM_00 / 점검표: 이미 완료 / 서명: 사망한 전 시설반장",
-        "caption": "기존 도면에 없는 정차 위치. CAM_00의 관측 기록과 교차 참조. (기록 기반 재구성)",
+        "caption": "승강기 정차 로그 및 시설 등록 대조표.",
         "status": "EXTRACT"
       }
     ]
@@ -747,14 +747,14 @@ window.NULL_DOCUMENT_DATA = {
         "code": "ATT-006-V1",
         "src": "ev006-sealed-gate.webp",
         "alt": "봉쇄 구역 통제실",
-        "caption": "봉쇄 이후 외부 수색조의 교신을 처리한 시설을 재구성. 실제 방주 출입문 외형을 확정하지 않음.",
+        "caption": "방주 밀봉 구역 / 외부 교신 통제실.",
         "status": "RECONSTRUCTED"
       },
       {
         "code": "ATT-006-D1",
         "src": "ev-006-sheet.webp",
         "alt": "봉쇄 통신 처리표 / 기준일: 방주 밀봉 완료 당일 / 23:48: 구조 요청 반려 / DP-0001 / 개방 일정: 없음 / 종료 확인: 요청 이전 수신 / 추가 교신: 발신 원본과 동일한 일자",
-        "caption": "구조 대기 안내의 송신은 확인되지만 실제 개방 일정은 존재하지 않습니다. (기록 기반 재구성)",
+        "caption": "수색조 구조 요청 반려 및 개방 일정 미등록 기록.",
         "status": "EXTRACT"
       }
     ]
@@ -870,14 +870,14 @@ window.NULL_DOCUMENT_DATA = {
         "code": "ATT-007-D1",
         "src": "ev-007-sheet.webp",
         "alt": "방송 송수신 대조표 / 편성 기록: 미등록 주민 구역 제외 / 송출 원본: 확인 불가 / 수신 주소: 방송 편성실 / 잔류 프레임: 000183 / 채널 차단: 완료 / 수신 확인 지속",
-        "caption": "편성실 자체가 대피 장소로 수신 기록에 등록되었습니다. (기록 기반 재구성)",
+        "caption": "방송 편성실이 대피 장소로 등록된 수신 기록.",
         "status": "EXTRACT"
       },
       {
         "code": "ATT-007-D2",
         "src": "ev-007-compare.webp",
         "alt": "방송 계통 / 송수신 비교: 방송 편성 원본 없음, 수신 확인 FRAME 000183, 채널 차단 수신 기록 지속",
-        "caption": "방송 원본이 없는 상태에서 수신 확인만 남았습니다.",
+        "caption": "채널 차단 이후에도 남아 있는 수신 확인 기록.",
         "status": "EXTRACT"
       }
     ]
@@ -988,14 +988,14 @@ window.NULL_DOCUMENT_DATA = {
         "code": "ATT-008-V1",
         "src": "ev008-modification.webp",
         "alt": "비공개 개조 설비",
-        "caption": "신체 개조용 설비 재구성. Ø-002의 학교 초기화실과 다른 장소.",
+        "caption": "미실리스 비공개 연구시설 / 니케 신체 개조실.",
         "status": "RECONSTRUCTED"
       },
       {
         "code": "ATT-008-D1",
         "src": "ev-008-sheet.webp",
         "alt": "비공개 정비 접수증 / 제조 원본: 없음 / 접수 자료: 존재 / 정비원 식별: 본인과 일치 / 전일 출입 기록: 휴무 진술과 불일치 / 비용 승인: 유지",
-        "caption": "제조 원본이 없는 개체의 접수 자료에 정비원의 이름이 기재되어 있습니다. (기록 기반 재구성)",
+        "caption": "제조 원본 미등록 개체의 정비 접수증.",
         "status": "EXTRACT"
       }
     ]
@@ -1110,15 +1110,15 @@ window.NULL_DOCUMENT_DATA = {
       {
         "code": "ATT-009-A",
         "src": "ark-reactor.webp",
-        "alt": "방주 발전원 관측 구역 재구성",
-        "caption": "발전 설비 외부 관측 구역의 재구성 이미지. 자원 명부와 발전원 감사 기록은 별도로 격리되어 있습니다. 코어의 실제 외형을 확정하는 자료가 아닙니다.",
+        "alt": "방주 발전원 관측 구역",
+        "caption": "방주 발전원 / 외부 관측 구역.",
         "status": "RECONSTRUCTED"
       },
       {
         "code": "ATT-009-D1",
         "src": "ev-009-sheet.webp",
         "alt": "인구·자원 명부 대조 / 공개 인구 통계: 미등록 주민 제외 / 자원 배정 명부: 동일 식별자 검출 / 가족 번호: 3명 추가 / 감사관 번호: 신규 배정 확인 / 배정 명령: 생성 이력 없음",
-        "caption": "배정 명령이 존재하지 않는 항목은 별도 격리되었습니다. (기록 기반 재구성)",
+        "caption": "공개 인구 통계와 내부 자원 배정 명부 대조.",
         "status": "EXTRACT"
       }
     ]
@@ -1224,14 +1224,14 @@ window.NULL_DOCUMENT_DATA = {
         "code": "ATT-010-D1",
         "src": "ev-010-sheet.webp",
         "alt": "인공 하늘 출력 검증 / 출력 원본: 복도 그림자 관측 / 출력 사본: 그림자 없음 / 기사의 위치: 해당 시설 방문 부인 / 촬영 위치: 미등록 / 환경 출력: 정상 판정",
-        "caption": "정상 판정된 환경 출력과 관측자의 진술이 일치하지 않습니다. (기록 기반 재구성)",
+        "caption": "인공 하늘 출력 검증 기록. 관측 진술과 정상 판정 불일치.",
         "status": "EXTRACT"
       },
       {
         "code": "ATT-010-D2",
         "src": "ev-010-compare.webp",
         "alt": "환경 출력 / 원본과 사본: 출력 원본 복도 그림자 있음, 출력 사본 그림자 없음, 촬영 위치 미등록",
-        "caption": "아래 도형은 관측 차이를 표현한 비교 도식입니다.",
+        "caption": "출력 원본 및 사본의 그림자 검출 결과.",
         "status": "EXTRACT"
       }
     ]
@@ -1347,14 +1347,14 @@ window.NULL_DOCUMENT_DATA = {
         "code": "ATT-011-V1",
         "src": "ev011-seized-lab.webp",
         "alt": "회수 기술 설비",
-        "caption": "D.E.E.P. 권한 회수 후 격리된 기술 시설의 가상 복원 자료.",
+        "caption": "D.E.E.P. 권한 회수 이후 폐쇄된 기술 설비.",
         "status": "RECONSTRUCTED"
       },
       {
         "code": "ATT-011-D1",
         "src": "ev-011-sheet.webp",
         "alt": "통제 명령 서명 검증 / 명령 A: 보존 / 인증 유효 / 명령 B: 말소 / 인증 유효 / 생성 경위: 말소 명령 확인 불가 / 세션 종료: 처리 완료 / 보고서 저장: 미완료",
-        "caption": "두 명령의 인증 결과가 일치합니다. 우선순위를 결정할 수 없습니다. (기록 기반 재구성)",
+        "caption": "보존·말소 명령의 인증 서명 대조.",
         "status": "EXTRACT"
       }
     ]
@@ -1465,14 +1465,14 @@ window.NULL_DOCUMENT_DATA = {
         "code": "ATT-012-V1",
         "src": "ev012-duty-room.webp",
         "alt": "미등록 근무실",
-        "caption": "교대 명부와 관측 단말기가 있는 근무석 재구성. Ø-005의 승강기와 별개 시점.",
+        "caption": "미등록 시설 근무석 / 교대 명부 및 관측 단말기.",
         "status": "RECONSTRUCTED"
       },
       {
         "code": "ATT-012-D1",
         "src": "ev-012-sheet.webp",
         "alt": "교대 근무 명부 / 근무 정원: 0명 / 현재 근무자: 등록 없음 / 출동 명령: 취소 / 다음 근무자: 미확정 / 수신 기록: 교대 요청 지속",
-        "caption": "근무 명부의 실재와 물리적 시설 등록을 대조할 수 없습니다. (기록 기반 재구성)",
+        "caption": "교대 요청 수신 이력 및 근무 인원 등록 대조.",
         "status": "EXTRACT"
       }
     ]
@@ -1582,14 +1582,14 @@ window.NULL_DOCUMENT_DATA = {
         "code": "ATT-000-D1",
         "src": "ev-000-sheet.webp",
         "alt": "설립 승인서 시각 대조 / 기준 사건: 방주 밀봉 완료 / 승인서상 시각: -001일 23:59 / 작성 주체: ENIKK / 최종 보존: 현재 세션 생성 이전 / 검증: 시각 불일치",
-        "caption": "설립 승인 원본과 실제 시스템 생성 순서가 일치하지 않습니다. (기록 기반 재구성)",
+        "caption": "기록보존소 설립 승인서 및 보존 시각.",
         "status": "EXTRACT"
       },
       {
         "code": "ATT-000-D2",
         "src": "ev-000-compare.webp",
         "alt": "격리 승인 / 시간 순서: 승인서 밀봉 -001일, 방주 밀봉 기준일 000일, 검증 결과 생성 순서 불일치",
-        "caption": "기록에 기재된 순서와 시스템의 시간 검증이 일치하지 않습니다.",
+        "caption": "설립 승인 시각과 시스템 생성 순서 대조.",
         "status": "EXTRACT"
       }
     ]

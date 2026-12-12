@@ -1,4 +1,4 @@
-// NULL ARCHIVE / 02.016.5
+// NULL ARCHIVE / 02.016.6 / visual evidence
 window.NULL_DOCUMENT_DATA = {
   "Ø-001": {
     "categories": [
@@ -242,6 +242,15 @@ window.NULL_DOCUMENT_DATA = {
         "by": "ENIKK",
         "text": "교육시설의 가동을 유지합니다. 원본 민원 기록의 반출을 불허합니다."
       }
+    ],
+    "attachments": [
+      {
+        "code": "ATT-002-B",
+        "src": "mmr-lab.webp",
+        "alt": "M.M.R. 기억 초기화 설비 재구성",
+        "caption": "초기화실의 설비 배치 참고 자료. 원본 촬영본이 아니라 기록을 바탕으로 한 재구성이며, 학생의 신원은 포함하지 않습니다.",
+        "status": "RECONSTRUCTED"
+      }
     ]
   },
   "Ø-003": {
@@ -446,6 +455,15 @@ window.NULL_DOCUMENT_DATA = {
         "by": "ENIKK",
         "text": "비인가 편성표의 정식 등록을 불허합니다."
       }
+    ],
+    "attachments": [
+      {
+        "code": "ATT-004-A",
+        "src": "outer-rim.webp",
+        "alt": "아우터 림 주거 구역 재구성",
+        "caption": "구조 요청이 반려된 주민의 생활 구역을 재구성한 이미지. 방주의 정상 행정 구역과 달리 등록되지 않은 거주지가 존재합니다.",
+        "status": "RECONSTRUCTED"
+      }
     ]
   },
   "Ø-005": {
@@ -547,6 +565,15 @@ window.NULL_DOCUMENT_DATA = {
         "time": "확인 불가",
         "by": "ENIKK",
         "text": "미등록 정차 위치에 대한 추가 접근을 불허합니다."
+      }
+    ],
+    "attachments": [
+      {
+        "code": "ATT-005-A",
+        "src": "cam-184.webp",
+        "alt": "CAM_00 최초 보존 프레임",
+        "caption": "등록되지 않은 복도의 최초 복원 프레임. 인원 검출 0명. 시스템 개요의 CAM_00 관측 기록과 대조할 수 있습니다.",
+        "status": "RECONSTRUCTED"
       }
     ]
   },
@@ -879,6 +906,15 @@ window.NULL_DOCUMENT_DATA = {
         "by": "ENIKK",
         "text": "제조 원본 및 개조 연구 관련 자료의 반출을 불허합니다."
       }
+    ],
+    "attachments": [
+      {
+        "code": "ATT-008-A",
+        "src": "mmr-lab.webp",
+        "alt": "연구시설 설비 유형 참고 이미지",
+        "caption": "개조 시설과 동일한 유형의 정비·검사 설비를 재구성한 참고 자료. 해당 실험의 실제 촬영 영상은 보존되지 않았습니다.",
+        "status": "RECONSTRUCTED"
+      }
     ]
   },
   "Ø-009": {
@@ -985,6 +1021,15 @@ window.NULL_DOCUMENT_DATA = {
         "time": "확인 불가",
         "by": "ENIKK",
         "text": "발전원과 인구 통계의 교차 대조를 영구 불허합니다."
+      }
+    ],
+    "attachments": [
+      {
+        "code": "ATT-009-A",
+        "src": "ark-reactor.webp",
+        "alt": "방주 발전원 관측 구역 재구성",
+        "caption": "발전 설비 외부 관측 구역의 재구성 이미지. 자원 명부와 발전원 감사 기록은 별도로 격리되어 있습니다. 코어의 실제 외형을 확정하는 자료가 아닙니다.",
+        "status": "RECONSTRUCTED"
       }
     ]
   },
@@ -1291,6 +1336,15 @@ window.NULL_DOCUMENT_DATA = {
         "time": "확인 불가",
         "by": "ENIKK",
         "text": "근무 인가 및 시설 등록을 불허합니다."
+      }
+    ],
+    "attachments": [
+      {
+        "code": "ATT-012-A",
+        "src": "cam-184.webp",
+        "alt": "등록되지 않은 근무 구역의 복도",
+        "caption": "CAM_00 최초 보존 프레임을 참조합니다. 교대 명부에 기록된 근무 장소의 실재 여부는 확인되지 않았습니다.",
+        "status": "RECONSTRUCTED"
       }
     ]
   },
